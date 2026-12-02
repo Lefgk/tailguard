@@ -1,0 +1,54 @@
+{
+  "name": "tailguard",
+  "version": "0.1.0",
+  "description": "Grounded pre-trade guardrail agent for long-tail Solana tokens (CoinGecko API + Solana RPC + Jupiter).",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"pnpm api\" \"vite\"",
+    "api": "tsx src/api/server.ts",
+    "start": "pnpm build && tsx src/api/server.ts",
+    "wallet": "tsx src/cli/wallet.ts",
+    "mcp": "tsx src/mcp/server.ts",
+    "scout": "tsx src/scout/index.ts",
+    "preflight": "tsx src/cli/preflight.ts",
+    "diligence": "tsx src/cli/diligence.ts",
+    "test": "vitest run",
+    "smoke": "tsx scripts/smoke.ts",
+    "mcp:smoke": "tsx scripts/mcp-smoke.ts",
+    "record-fixtures": "tsx scripts/record-fixtures.ts",
+    "screenshots": "tsx scripts/screenshots.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p web/tsconfig.json",
+    "build": "pnpm typecheck && vite build"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@solana/web3.js": "^1.99.0",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@solana/wallet-adapter-base": "^0.9.28",
+    "@solana/wallet-adapter-phantom": "^0.9.30",
+    "@solana/wallet-adapter-react": "^0.15.40",
+    "@solana/wallet-adapter-react-ui": "^0.9.40",
+    "@solana/wallet-adapter-solflare": "^0.6.34",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "playwright": "^1.65.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

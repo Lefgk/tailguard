@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "source": {
+      "kind": "geckoterminal",
+      "label": "CoinGecko onchain · token price (USD)",
+      "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump"
+    },
+    "recordedAt": "2026-12-02T03:41:07.747Z"
+  },
+  "data": {
+    "So11111111111111111111111111111111111111112": 72.37015207757581,
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": 0.0000021362110554815496,
+    "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump": 0.000005468794130695154
+  }
+}

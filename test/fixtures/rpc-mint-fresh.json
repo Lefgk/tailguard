@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "source": {
+      "kind": "solana-rpc",
+      "method": "getAccountInfo",
+      "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+      "url": "https://explorer.solana.com/address/2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump"
+    },
+    "recordedAt": "2026-12-02T03:41:25.410Z",
+    "mint": "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump"
+  },
+  "data": {
+    "context": {
+      "apiVersion": "4.4.2",
+      "slot": 476420990
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump",
+                  "name": "curlnut",
+                  "symbol": "curlnut",
+                  "updateAuthority": null,
+                  "uri": "https://ipfs.io/ipfs/QmUHgSXTtbZPU7LfjwuPUgvJxZmUcxpNrq96hcT2TphMQb"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "1000000000000000"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 399
+      },
+      "executable": false,
+      "lamports": 2677160,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709552000,
+      "space": 399
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$comment": "TailGuard default policy. Copy, edit and pass with --policy <file> (CLI/scout) or the `policy` argument (MCP/API). Percentages are in percent units.",
+  "priceGap": { "warnPct": 2, "blockPct": 5 },
+  "priceImpact": { "warnPct": 1, "blockPct": 5 },
+  "liquidity": {
+    "minTotalUsdWarn": 50000,
+    "minTotalUsdBlock": 5000,
+    "tradePctOfDeepestPoolWarn": 2,
+    "tradePctOfDeepestPoolBlock": 10
+  },
+  "authorities": { "mintAuthority": "warn", "freezeAuthority": "block", "cgMismatch": "warn" },
+  "token2022": {
+    "permanentDelegate": "block",
+    "transferHook": "warn",
+    "nonTransferable": "block",
+    "defaultAccountStateFrozen": "block",
+    "pausable": "warn",
+    "mintCloseAuthority": "warn",
+    "confidentialTransfer": "warn",
+    "transferFeeWarnBps": 1,
+    "transferFeeBlockBps": 500
+  },
+  "holders": { "top10WarnPct": 50, "top10BlockPct": 80 },
+  "age": { "warnBelowHours": 24, "blockBelowHours": 0 },
+  "gtScore": { "warnBelow": 40, "blockBelow": 0 },
+  "honeypot": { "onTrue": "block" },
+  "simulation": { "onFailure": "block" },
+  "criticalChecks": ["price_gap", "price_impact", "liquidity", "authorities", "token2022_extensions", "simulation"],
+  "trustedMints": {
+    "$comment": "Known issuer-controlled assets where mint/freeze authority, Token-2022 controls and treasury concentration are expected. Their authority/extension/holder checks pass with a note instead of warning.",
+    "So11111111111111111111111111111111111111112": "Wrapped SOL",
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": "USDC (Circle)",
+    "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB": "USDT (Tether)",
+    "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo": "PYUSD (Paxos)"
+  },
+  "scout": { "intervalMinutes": 10, "maxPools": 8, "minReserveUsd": 10000, "probeSol": 0.25 }
+}

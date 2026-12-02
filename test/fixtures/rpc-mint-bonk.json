@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "source": {
+      "kind": "solana-rpc",
+      "method": "getAccountInfo",
+      "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+      "url": "https://explorer.solana.com/address/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+    },
+    "recordedAt": "2026-12-02T03:41:25.056Z"
+  },
+  "data": {
+    "context": {
+      "apiVersion": "4.4.2",
+      "slot": 476420988
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 5,
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "8799426446671185087"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token",
+        "space": 82
+      },
+      "executable": false,
+      "lamports": 1092343898134,
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "rentEpoch": 18446744073709552000,
+      "space": 82
+    }
+  }
+}

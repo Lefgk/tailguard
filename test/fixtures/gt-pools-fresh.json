@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "source": {
+      "kind": "geckoterminal",
+      "label": "CoinGecko onchain · top pools for token",
+      "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump/pools?include=base_token,quote_token"
+    },
+    "recordedAt": "2026-12-02T03:41:24.899Z",
+    "mint": "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump"
+  },
+  "data": {
+    "data": [
+      {
+        "id": "solana_3CQWzTYE7G1Uf4DujbD19nVwkpQ2pV8QUCHAfJeyDmUn",
+        "type": "pool",
+        "attributes": {
+          "base_token_price_usd": "0.00000537253769",
+          "base_token_price_native_currency": "0.000000043483542791923",
+          "quote_token_price_usd": "72.186903517296685834148308056537171822119428799",
+          "quote_token_price_native_currency": "1.0",
+          "base_token_price_quote_token": "0.00000004348354279",
+          "quote_token_price_base_token": "22997206.202475",
+          "address": "3CQWzTYE7G1Uf4DujbD19nVwkpQ2pV8QUCHAfJeyDmUn",
+          "name": "curlnut / SOL",
+          "pool_created_at": "2026-12-02T03:40:16Z",
+          "token_price_usd": "0.00000537253769",
+          "fdv_usd": null,
+          "market_cap_usd": null,
+          "price_change_percentage": {
+            "m5": "28.68",
+            "m15": "28.68",
+            "m30": "28.68",
+            "h1": "28.68",
+            "h6": "28.68",
+            "h24": "28.68"
+          },
+          "transactions": {
+            "m5": {
+              "buys": 56,
+              "sells": 27,
+              "buyers": 52,
+              "sellers": 19,
+              "unique_traders": 53
+            },
+            "m15": {
+              "buys": 56,
+              "sells": 27,
+              "buyers": 52,
+              "sellers": 19,
+              "unique_traders": 53
+            },
+            "m30": {
+              "buys": 56,
+              "sells": 27,
+              "buyers": 52,
+              "sellers": 19,
+              "unique_traders": 53
+            },
+            "h1": {
+              "buys": 56,
+              "sells": 27,
+              "buyers": 52,
+              "sellers": 19,
+              "unique_traders": 53
+            },
+            "h6": {
+              "buys": 56,
+              "sells": 27,
+              "buyers": 52,
+              "sellers": 19,
+              "unique_traders": 53
+            },
+            "h24": {
+              "buys": 56,
+              "sells": 27,
+              "buyers": 52,
+              "sellers": 19,
+              "unique_traders": 53
+            }
+          },
+          "volume_usd": {
+            "m5": "2290.8490232827",
+            "m15": "2290.8490232827",
+            "m30": "2290.8490232827",
+            "h1": "2290.8490232827",
+            "h6": "2290.8490232827",
+            "h24": "2290.8490232827"
+          },
+          "reserve_in_usd": "3399.5464"
+        },
+        "relationships": {
+          "base_token": {
+            "data": {
+              "id": "solana_2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump",
+              "type": "token"
+            }
+          },
+          "quote_token": {
+            "data": {
+              "id": "solana_So11111111111111111111111111111111111111112",
+              "type": "token"
+            }
+          },
+          "dex": {
+            "data": {
+              "id": "pump-fun",
+              "type": "dex"
+            }
+          }
+        }
+      }
+    ],
+    "included": [
+      {
+        "id": "solana_2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump",
+        "type": "token",
+        "attributes": {
+          "address": "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump",
+          "name": "curlnut",
+          "symbol": "curlnut",
+          "decimals": 6,
+          "image_url": "https://assets.geckoterminal.com/a8infq1y78o2amr5nfuillorx0e1",
+          "coingecko_coin_id": null
+        }
+      },
+      {
+        "id": "solana_So11111111111111111111111111111111111111112",
+        "type": "token",
+        "attributes": {
+          "address": "So11111111111111111111111111111111111111112",
+          "name": "Wrapped SOL",
+          "symbol": "SOL",
+          "decimals": 9,
+          "image_url": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
+          "coingecko_coin_id": "wrapped-solana"
+        }
+      }
+    ]
+  }
+}

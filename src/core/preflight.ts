@@ -54,8 +54,8 @@ export async function preflightSwap(req: PreflightRequest): Promise<PreflightRep
   const amountStr = String(req.amount).trim();
 
   const [tdIn, tdOut, prices] = await Promise.all([
-    fetchTokenData(inputMint),
-    fetchTokenData(outputMint),
+    fetchTokenData(inputMint, { trusted: !!policy.trustedMints[inputMint] }),
+    fetchTokenData(outputMint, { trusted: !!policy.trustedMints[outputMint] }),
     cg.tokenPrices([inputMint, outputMint]).catch((error) => ({ error })),
   ]);
   if (tdIn.decimals == null) throw new Error(`could not read decimals for input mint ${inputMint} (RPC and CoinGecko unavailable or not a mint)`);

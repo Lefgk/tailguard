@@ -127,6 +127,24 @@ export const sol = {
     );
   },
 
+  /** All token accounts of a mint via getProgramAccounts (memcmp mint @0), sliced to owner(32..64) + amount(64..72). */
+  getHolderAccounts(mint: string, program: string) {
+    const label = 'Solana RPC · getProgramAccounts (all token accounts of this mint)';
+    return wrap(rpcSource('getProgramAccounts', mint, label), async () => {
+      const filters: unknown[] = [{ memcmp: { offset: 0, bytes: mint } }];
+      if (program === TOKEN_PROGRAM) filters.push({ dataSize: 165 });
+      const r = await rpc<{ pubkey: string; account: { data: [string, string] } }[]>(
+        'getProgramAccounts',
+        [program, { encoding: 'base64', commitment: 'confirmed', dataSlice: { offset: 32, length: 40 }, filters }],
+        { ttlMs: 120_000, retries: 1 },
+      );
+      return r.map((a) => {
+        const buf = Buffer.from(a.account.data[0], 'base64');
+        return { address: a.pubkey, owner: buf.length >= 32 ? new PublicKey(buf.subarray(0, 32)).toBase58() : null, amountRaw: buf.length >= 40 ? buf.readBigUInt64LE(32).toString() : '0' };
+      });
+    });
+  },
+
   getBalance(owner: string) {
     return wrap(rpcSource('getBalance', owner), () => rpc<{ value: number }>('getBalance', [owner, { commitment: 'confirmed' }]));
   },

@@ -6,7 +6,7 @@
  * Keys are sent only as headers and never appear in returned source URLs.
  */
 import { getConfig, type Config } from './config';
-import { fetchJson, setHostSpacing, errMsg, HttpError } from './http';
+import { fetchJson, setHostSpacing, setHostRate, errMsg, HttpError } from './http';
 import { SourceError, type Fetched, type Source } from './types';
 
 const NET = 'solana';
@@ -14,9 +14,11 @@ const NET = 'solana';
 function cfg(): Config {
   const c = getConfig();
   const host = new URL(c.onchainBase).host;
-  // pacing: keyless/demo ≈ 30 req/min, pro (Analyst) 500 req/min
-  setHostSpacing(host, c.cgTier === 'pro' ? 130 : 2100);
-  if (host !== new URL(c.coinsBase).host) setHostSpacing(new URL(c.coinsBase).host, 2100);
+  // rate limits: keyless GeckoTerminal 10/min (we use 9), demo 30/min, pro (Analyst) 500/min
+  setHostSpacing(host, c.cgTier === 'pro' ? 100 : 250);
+  setHostRate(host, c.cgTier === 'pro' ? 450 : c.cgTier === 'demo' ? 28 : 9);
+  const coinsHost = new URL(c.coinsBase).host;
+  if (coinsHost !== host) setHostRate(coinsHost, c.cgTier === 'pro' ? 450 : 20);
   return c;
 }
 

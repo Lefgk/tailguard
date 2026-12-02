@@ -6,12 +6,12 @@
       "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
       "url": "https://explorer.solana.com/address/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
     },
-    "recordedAt": "2026-12-02T03:41:25.124Z"
+    "recordedAt": "2026-12-02T03:58:00.244Z"
   },
   "data": {
     "context": {
       "apiVersion": "4.4.2",
-      "slot": 476420989
+      "slot": 476425626
     },
     "value": {
       "data": {
@@ -21,7 +21,7 @@
             "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
             "isInitialized": true,
             "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
-            "supply": "8422705445529640"
+            "supply": "8422687146296050"
           },
           "type": "mint"
         },

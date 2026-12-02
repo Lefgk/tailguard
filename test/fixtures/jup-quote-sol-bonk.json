@@ -5,67 +5,39 @@
       "label": "Jupiter · swap quote",
       "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&amount=1000000000&slippageBps=50&swapMode=ExactIn"
     },
-    "recordedAt": "2026-12-02T03:41:36.013Z"
+    "recordedAt": "2026-12-02T03:58:11.204Z"
   },
   "data": {
     "inputMint": "So11111111111111111111111111111111111111112",
     "inAmount": "1000000000",
     "outputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-    "outAmount": "3378710000000",
-    "otherAmountThreshold": "3361816450000",
+    "outAmount": "3391342243506",
+    "otherAmountThreshold": "3374385532289",
     "swapMode": "ExactIn",
     "slippageBps": 50,
     "platformFee": null,
-    "priceImpactPct": "0.0018826678451434253170567542",
+    "priceImpactPct": "0.0056281431886078565905458694",
     "routePlan": [
       {
         "swapInfo": {
-          "ammKey": "14tzZ3gQUPbDFvb7RvWKsWADFGj7tVg3x356wzNguy2",
-          "label": "Phoenix",
+          "ammKey": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+          "label": "Whirlpool",
           "inputMint": "So11111111111111111111111111111111111111112",
-          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "inAmount": "1000000000",
-          "outAmount": "72192500",
-          "updateContextSlot": "476421041"
-        },
-        "percent": 100,
-        "bps": null
-      },
-      {
-        "swapInfo": {
-          "ammKey": "H7o7KCr5n3whqcPsPkeCPWrzivKrarqzidD3kt8fijvB",
-          "label": "Deriverse",
-          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-          "outputMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
-          "inAmount": "72192500",
-          "outAmount": "72266935",
-          "updateContextSlot": "476421041"
-        },
-        "percent": 100,
-        "bps": null
-      },
-      {
-        "swapInfo": {
-          "ammKey": "FcG27LiEyrtnUDg4FyXytcyFy2GwpDzN6AGcn16x9L84",
-          "label": "Scorch",
-          "inputMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
           "outputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-          "inAmount": "72266935",
-          "outAmount": "3378710000000",
-          "updateContextSlot": "476421041"
+          "inAmount": "1000000000",
+          "outAmount": "3391342243506",
+          "updateContextSlot": "476425679"
         },
         "percent": 100,
         "bps": null
       }
     ],
-    "contextSlot": 476421041,
-    "timeTaken": 0.002210386,
-    "swapUsdValue": "72.1693183475244",
+    "contextSlot": 476425679,
+    "timeTaken": 0.002108769,
+    "swapUsdValue": "72.4511738005286",
     "mostReliableAmmsQuoteReport": {
       "info": {
-        "8sjV1AqBFvFuADBCQHhotaRq5DFFYSjjg1jMyVWMqXvZ": "72266139",
-        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "72148772",
-        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "72258447",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "72452074",
         "8B8KYcFPMjZyDtJ1BENsqhW3fEmMrB4ekoEQJiM6z3SC": "TesseraV has been paused..."
       }
     },

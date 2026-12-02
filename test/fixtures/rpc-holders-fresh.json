@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "source": {
+      "kind": "solana-rpc",
+      "method": "getProgramAccounts",
+      "label": "Solana RPC · getProgramAccounts (all token accounts of this mint)",
+      "url": "https://explorer.solana.com/address/5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump"
+    },
+    "recordedAt": "2026-12-02T03:58:00.705Z",
+    "mint": "5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump"
+  },
+  "data": [
+    {
+      "address": "5pKPLRDroVZExAu5YFfW1Mi5PNrBeYaNepCpr9z6z5Uu",
+      "owner": "9sq1wd5KNeTXo3Juz7b5mc96nhATZdTiQg6rC2yzas6E",
+      "amountRaw": "1000000000000000"
+    },
+    {
+      "address": "ASxkBfZ1HC3LqezVCMQibLpKhnCJ3ZUKPWmhoq3172zR",
+      "owner": "Ac8b1jzcdWDaughAiFAobpN8bHb3avVTbjsFbsx5MWWu",
+      "amountRaw": "0"
+    }
+  ]
+}

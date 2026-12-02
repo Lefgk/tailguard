@@ -73,7 +73,7 @@ export function checkAuthorities(i: AuthorityInput): CheckResult {
   if (trusted && (chainMint || chainFreeze)) detail += ` Expected for ${trusted} (trusted issuer in policy).`;
   if (mismatches.length) detail += ` CoinGecko disagrees with the chain on ${mismatches.join(' and ')}.`;
   else if (cgMint != null || cgFreeze != null) detail += ' CoinGecko token info agrees.';
-  else detail += ' CoinGecko did not report authority data for this token.';
+  else detail += ' No CoinGecko authority data was available to cross-check.';
 
   return {
     ...base,

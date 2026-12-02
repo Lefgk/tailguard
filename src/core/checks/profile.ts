@@ -30,7 +30,7 @@ export function checkAge(i: { mint: string; symbol: string; pools: CgPoolList; s
     ...base,
     status,
     value: { oldestPoolCreatedAt: new Date(oldest.t).toISOString(), ageHours: ageH, deepestPoolAgeHours: deepestAgeH, oldestPool: oldest.address },
-    display: `first pool ${fmtHours(ageH)} old`,
+    display: `oldest pool ${fmtHours(ageH)} old`,
     detail:
       status === 'pass'
         ? `The oldest of its top pools on CoinGecko was created ${fmtHours(ageH)} ago (${oldest.name}).`

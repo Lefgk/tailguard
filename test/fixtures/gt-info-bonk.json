@@ -5,7 +5,7 @@
       "label": "CoinGecko onchain · token info",
       "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info"
     },
-    "recordedAt": "2026-12-02T03:41:09.676Z"
+    "recordedAt": "2026-12-02T03:56:59.914Z"
   },
   "data": {
     "data": {
@@ -51,14 +51,14 @@
           "charms-character"
         ],
         "holders": {
-          "count": 1020936,
+          "count": 1021010,
           "distribution_percentage": {
-            "top_10": "40.5775",
-            "11_20": "9.7863",
-            "21_40": "11.7141",
-            "rest": "37.9221"
+            "top_10": "40.5764",
+            "11_20": "9.8261",
+            "21_40": "11.7273",
+            "rest": "37.8702"
           },
-          "last_updated": "2026-12-02T03:13:15Z"
+          "last_updated": "2026-12-02T03:55:27Z"
         },
         "mint_authority": "no",
         "freeze_authority": "no",

@@ -16,13 +16,33 @@ export function setHostSpacing(host: string, spacingMs: number): void {
   else gates.set(host, { next: 0, spacing: spacingMs });
 }
 
+/** Sliding-window limits per host: at most `perMinute` requests in any 60 s window (keyless GeckoTerminal: 10/min). */
+const windows = new Map<string, { perMinute: number; stamps: number[] }>();
+export function setHostRate(host: string, perMinute: number): void {
+  const w = windows.get(host);
+  if (w) w.perMinute = perMinute;
+  else windows.set(host, { perMinute, stamps: [] });
+}
+
 async function pace(host: string): Promise<void> {
   const g = gates.get(host);
-  if (!g || g.spacing <= 0) return;
-  const now = Date.now();
-  const at = Math.max(now, g.next);
-  g.next = at + g.spacing;
-  if (at > now) await sleep(at - now);
+  if (g && g.spacing > 0) {
+    const now = Date.now();
+    const at = Math.max(now, g.next);
+    g.next = at + g.spacing;
+    if (at > now) await sleep(at - now);
+  }
+  const w = windows.get(host);
+  if (!w) return;
+  for (;;) {
+    const now = Date.now();
+    w.stamps = w.stamps.filter((t) => now - t < 60_000);
+    if (w.stamps.length < w.perMinute) {
+      w.stamps.push(now);
+      return;
+    }
+    await sleep(w.stamps[0] + 60_000 - now + 50);
+  }
 }
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

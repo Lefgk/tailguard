@@ -4,15 +4,15 @@
       "kind": "solana-rpc",
       "method": "getAccountInfo",
       "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
-      "url": "https://explorer.solana.com/address/2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump"
+      "url": "https://explorer.solana.com/address/5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump"
     },
-    "recordedAt": "2026-12-02T03:41:25.410Z",
-    "mint": "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump"
+    "recordedAt": "2026-12-02T03:58:00.550Z",
+    "mint": "5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump"
   },
   "data": {
     "context": {
       "apiVersion": "4.4.2",
-      "slot": 476420990
+      "slot": 476425627
     },
     "value": {
       "data": {
@@ -24,18 +24,18 @@
                 "extension": "metadataPointer",
                 "state": {
                   "authority": null,
-                  "metadataAddress": "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump"
+                  "metadataAddress": "5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump"
                 }
               },
               {
                 "extension": "tokenMetadata",
                 "state": {
                   "additionalMetadata": [],
-                  "mint": "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump",
-                  "name": "curlnut",
-                  "symbol": "curlnut",
+                  "mint": "5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump",
+                  "name": "project.crypto1",
+                  "symbol": "usc",
                   "updateAuthority": null,
-                  "uri": "https://ipfs.io/ipfs/QmUHgSXTtbZPU7LfjwuPUgvJxZmUcxpNrq96hcT2TphMQb"
+                  "uri": "https://ipfs.io/ipfs/QmWpxS1WSVqf6K7nFdXkAVRYrWzghqeCuAhUrjbhm9rukN"
                 }
               }
             ],
@@ -47,13 +47,13 @@
           "type": "mint"
         },
         "program": "spl-token-2022",
-        "space": 399
+        "space": 403
       },
       "executable": false,
-      "lamports": 2677160,
+      "lamports": 2697480,
       "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
       "rentEpoch": 18446744073709552000,
-      "space": 399
+      "space": 403
     }
   }
 }

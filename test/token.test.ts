@@ -136,10 +136,13 @@ describe('checkHolders', () => {
     expect(r.status).toBe('unknown');
   });
 
-  it.runIf(hasFx('rpc-largest-fresh'))('falls back to getTokenLargestAccounts as a share of on-chain supply', () => {
-    const la = fx('rpc-largest-fresh');
+  it.runIf(hasFx('rpc-holders-fresh'))('falls back to on-chain token accounts (getProgramAccounts) as a share of supply', () => {
+    const la = fx('rpc-holders-fresh');
     const parsed = parseMintAccount(mintFresh.data)!;
-    const accounts = la.data.value.map((a: any) => ({ address: a.address, amountRaw: a.amount, owner: null, ownerOnCurve: null }));
+    const accounts = la.data
+      .filter((a: any) => BigInt(a.amountRaw) > 0n)
+      .sort((a: any, b: any) => Number(BigInt(b.amountRaw) - BigInt(a.amountRaw)))
+      .map((a: any) => ({ address: a.address, amountRaw: a.amountRaw, owner: a.owner, ownerOnCurve: null }));
     const r = checkHolders({ mint: FRESH, symbol: 'FRESH', cg: infoFresh.data.data.attributes, cgSource: infoFresh.meta.source, rpc: { accounts, supplyRaw: parsed.supply, sources: [la.meta.source] }, policy });
     const pct = (accounts.slice(0, 10).reduce((s: number, a: any) => s + Number(a.amountRaw), 0) / Number(parsed.supply)) * 100;
     expect((r.value as any).top10Pct).toBeCloseTo(pct, 6);

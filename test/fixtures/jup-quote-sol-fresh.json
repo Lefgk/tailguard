@@ -3,43 +3,57 @@
     "source": {
       "kind": "jupiter",
       "label": "Jupiter · swap quote",
-      "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump&amount=1000000000&slippageBps=50&swapMode=ExactIn"
+      "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump&amount=1000000000&slippageBps=50&swapMode=ExactIn"
     },
-    "recordedAt": "2026-12-02T03:41:36.545Z",
-    "mint": "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump"
+    "recordedAt": "2026-12-02T03:58:11.722Z",
+    "mint": "5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump"
   },
   "data": {
     "inputMint": "So11111111111111111111111111111111111111112",
     "inAmount": "1000000000",
-    "outputMint": "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump",
-    "outAmount": "23974753440549",
-    "otherAmountThreshold": "23854879673347",
+    "outputMint": "5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump",
+    "outAmount": "17605071555067",
+    "otherAmountThreshold": "17517046197292",
     "swapMode": "ExactIn",
     "slippageBps": 50,
     "platformFee": null,
-    "priceImpactPct": "0.0370203115963673040551372695",
+    "priceImpactPct": "0.0269888633633119761931261302",
     "routePlan": [
       {
         "swapInfo": {
-          "ammKey": "3CQWzTYE7G1Uf4DujbD19nVwkpQ2pV8QUCHAfJeyDmUn",
-          "label": "Pump.fun",
+          "ammKey": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+          "label": "BisonFi",
           "inputMint": "So11111111111111111111111111111111111111112",
-          "outputMint": "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump",
+          "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
           "inAmount": "1000000000",
-          "outAmount": "23974753440549",
-          "updateContextSlot": "476421039"
+          "outAmount": "72489908",
+          "updateContextSlot": "476425682"
+        },
+        "percent": 100,
+        "bps": null
+      },
+      {
+        "swapInfo": {
+          "ammKey": "9sq1wd5KNeTXo3Juz7b5mc96nhATZdTiQg6rC2yzas6E",
+          "label": "Pump.fun",
+          "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "outputMint": "5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump",
+          "inAmount": "72489908",
+          "outAmount": "17605071555067",
+          "updateContextSlot": "476425246"
         },
         "percent": 100,
         "bps": null
       }
     ],
-    "contextSlot": 476421043,
-    "timeTaken": 0.000038689,
-    "swapUsdValue": "72.1693183475244",
+    "contextSlot": 476425682,
+    "timeTaken": 0.001027634,
+    "swapUsdValue": "72.4511738005286",
     "mostReliableAmmsQuoteReport": {
       "info": {
-        "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump": "No MRP",
-        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "Not used RG: FullLiquidIntermediate, contains ALT: true"
+        "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU": "72200790",
+        "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE": "72451847",
+        "5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump": "No MRP"
       }
     },
     "longtailMarketQuoteReport": null,

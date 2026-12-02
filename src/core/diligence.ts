@@ -26,19 +26,20 @@ export interface TokenData {
   info: Maybe<CgTokenInfo>;
   pools: Maybe<CgPoolList>;
   topHolders: Maybe<CgTopHolders> | null;
-  largest: { accounts: LargestAccount[]; supplyRaw: string; sources: Source[] } | { error: unknown } | null;
+  largest: { accounts: LargestAccount[]; supplyRaw: string; sources: Source[]; holderCount: number | null } | { error: unknown } | null;
   imageUrl: string | null;
   coingeckoCoinId: string | null;
 }
 
 /** Fetch everything token-level checks need, in parallel. Each source fails independently. */
-export async function fetchTokenData(mint: string): Promise<TokenData> {
+export async function fetchTokenData(mint: string, opts: { trusted?: boolean } = {}): Promise<TokenData> {
   const tier = cg.tier();
+  // Trusted base assets (wSOL/USDC…) only need the on-chain mint + pools: saves CoinGecko calls on the keyless 10/min tier.
   const [mintAcc, info, pools, topHolders] = await Promise.all([
     settle(sol.getMint(mint)),
-    settle(cg.tokenInfo(mint)),
+    opts.trusted ? Promise.resolve({ error: new Error('not fetched for trusted base asset') } as Maybe<CgTokenInfo>) : settle(cg.tokenInfo(mint)),
     settle(cg.tokenPools(mint)),
-    tier === 'pro' ? settle(cg.topHolders(mint, 10)) : Promise.resolve(null),
+    tier === 'pro' && !opts.trusted ? settle(cg.topHolders(mint, 10)) : Promise.resolve(null),
   ]);
   const attrs = ok(info) ? info.data.data.attributes : null;
   const parsed = ok(mintAcc) ? mintAcc.data : null;
@@ -47,7 +48,7 @@ export async function fetchTokenData(mint: string): Promise<TokenData> {
   let largest: TokenData['largest'] = null;
   const hasCgHolders = attrs?.holders?.distribution_percentage?.top_10 != null;
   const hasTop = topHolders && ok(topHolders) && topHolders.data?.data?.attributes?.holders?.length;
-  if (!hasCgHolders && !hasTop && parsed) largest = await fetchLargest(mint, parsed.supply).catch((error) => ({ error }));
+  if (!opts.trusted && !hasCgHolders && !hasTop && parsed) largest = await fetchLargest(mint, parsed.supply, parsed.owner).catch((error) => ({ error }));
 
   let symbol = attrs?.symbol || presetSymbol(mint) || '';
   let name = attrs?.name || '';
@@ -76,7 +77,33 @@ export async function fetchTokenData(mint: string): Promise<TokenData> {
   };
 }
 
-async function fetchLargest(mint: string, supplyRaw: string) {
+const onCurve = (owner: string | null): boolean | null => {
+  if (!owner) return null;
+  try {
+    return PublicKey.isOnCurve(new PublicKey(owner).toBytes());
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Holder fallback when CoinGecko has no distribution yet (typical for fresh tokens).
+ * 1) getProgramAccounts filtered by mint (owner + amount slices) — works on public RPC and gives owners + holder count;
+ * 2) else getTokenLargestAccounts + getMultipleAccounts for owners.
+ */
+async function fetchLargest(mint: string, supplyRaw: string, program: string) {
+  try {
+    const all = await sol.getHolderAccounts(mint, program);
+    const sorted = all.data.filter((a) => BigInt(a.amountRaw) > 0n).sort((a, b) => (BigInt(b.amountRaw) > BigInt(a.amountRaw) ? 1 : -1));
+    const accounts: LargestAccount[] = sorted.slice(0, 20).map((a) => ({ address: a.address, amountRaw: a.amountRaw, owner: a.owner, ownerOnCurve: onCurve(a.owner) }));
+    return { accounts, supplyRaw, sources: [all.source], holderCount: sorted.length };
+  } catch {
+    /* fall through to getTokenLargestAccounts */
+  }
+  return fetchLargestViaLargestAccounts(mint, supplyRaw);
+}
+
+async function fetchLargestViaLargestAccounts(mint: string, supplyRaw: string) {
   const la = await sol.getTokenLargestAccounts(mint);
   const accts = la.data.value.slice(0, 20);
   const src2 = rpcSource('getMultipleAccounts', mint, 'Solana RPC · getMultipleAccounts (owners of largest token accounts)');
@@ -90,17 +117,8 @@ async function fetchLargest(mint: string, supplyRaw: string) {
   } catch {
     /* owners unresolved → treated as wallets (conservative: higher concentration) */
   }
-  const accounts: LargestAccount[] = accts.map((a, i) => {
-    const owner = owners[i];
-    let onCurve: boolean | null = null;
-    if (owner) {
-      try {
-        onCurve = PublicKey.isOnCurve(new PublicKey(owner).toBytes());
-      } catch {}
-    }
-    return { address: a.address, amountRaw: a.amount, owner, ownerOnCurve: onCurve };
-  });
-  return { accounts, supplyRaw, sources: [la.source, src2] };
+  const accounts: LargestAccount[] = accts.map((a, i) => ({ address: a.address, amountRaw: a.amount, owner: owners[i], ownerOnCurve: onCurve(owners[i]) }));
+  return { accounts, supplyRaw, sources: [la.source, src2], holderCount: null as number | null };
 }
 
 /** Token-level checks (liquidity, authorities, Token-2022, holders, age, GT score, honeypot). */

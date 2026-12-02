@@ -5,7 +5,7 @@
       "label": "CoinGecko onchain · token info",
       "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info"
     },
-    "recordedAt": "2026-12-02T03:41:11.788Z"
+    "recordedAt": "2026-12-02T03:57:02.560Z"
   },
   "data": {
     "data": {
@@ -45,14 +45,14 @@
         "categories": [],
         "gt_category_ids": [],
         "holders": {
-          "count": 9625525,
+          "count": 9625721,
           "distribution_percentage": {
-            "top_10": "38.6823",
-            "11_20": "5.3093",
+            "top_10": "38.6818",
+            "11_20": "5.3095",
             "21_40": "5.1104",
-            "rest": "50.898"
+            "rest": "50.8983"
           },
-          "last_updated": "2026-12-02T03:38:24Z"
+          "last_updated": "2026-12-02T03:46:40Z"
         },
         "mint_authority": "yes",
         "freeze_authority": "yes",

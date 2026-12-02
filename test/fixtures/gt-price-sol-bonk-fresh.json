@@ -3,13 +3,13 @@
     "source": {
       "kind": "geckoterminal",
       "label": "CoinGecko onchain · token price (USD)",
-      "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump"
+      "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump"
     },
-    "recordedAt": "2026-12-02T03:41:07.747Z"
+    "recordedAt": "2026-12-02T03:56:59.449Z"
   },
   "data": {
-    "So11111111111111111111111111111111111111112": 72.37015207757581,
-    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": 0.0000021362110554815496,
-    "2diVdVt6ya1nPz6KD8mKRcSSZvrfaLAZiXENYpDTpump": 0.000005468794130695154
+    "So11111111111111111111111111111111111111112": 72.21333150773238,
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": 0.000002135378419218519,
+    "5UVTtkJkMnExYmWaHWS7gBHdt1N43yN8Zdk8dwCEpump": 0.0000040071598613690805
   }
 }

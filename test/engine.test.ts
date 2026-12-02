@@ -84,6 +84,39 @@ describe('memo', () => {
   });
 });
 
+describe('tokenDueDiligence on recorded data (no network)', () => {
+  it('builds a full report for the fresh token from fixtures', async () => {
+    const { tokenDueDiligence } = await import('../src/core/diligence');
+    const info = fx('gt-info-fresh');
+    const pools = fx('gt-pools-fresh');
+    const mint = fx('rpc-mint-fresh');
+    const holders = fx('rpc-holders-fresh');
+    const parsed = parseMintAccount(mint.data)!;
+    const accounts = holders.data
+      .filter((a: any) => BigInt(a.amountRaw) > 0n)
+      .map((a: any) => ({ address: a.address, amountRaw: a.amountRaw, owner: a.owner, ownerOnCurve: null }));
+    const td = {
+      mint: info.meta.mint!,
+      symbol: info.data.data.attributes.symbol,
+      name: info.data.data.attributes.name,
+      decimals: parsed.decimals,
+      mintAcc: { data: parsed, source: mint.meta.source },
+      info: { data: info.data, source: info.meta.source },
+      pools: { data: pools.data, source: pools.meta.source },
+      topHolders: null,
+      largest: { accounts, supplyRaw: parsed.supply, sources: [holders.meta.source], holderCount: accounts.length },
+      imageUrl: null,
+      coingeckoCoinId: null,
+    };
+    const r = await tokenDueDiligence(td.mint, null, td as any);
+    expect(r.kind).toBe('token_due_diligence');
+    expect(r.checks.map((c) => c.id)).toEqual(['liquidity', 'authorities', 'token2022_extensions', 'holders', 'age', 'gt_score', 'honeypot']);
+    expect(['ALLOW', 'WARN', 'BLOCK']).toContain(r.verdict);
+    for (const c of r.checks) expect(c.sources.length).toBeGreaterThan(0);
+    expect(r.memo).toContain(r.token.mint);
+  });
+});
+
 describe('policy & amounts', () => {
   it('merges partial user policy over defaults', () => {
     const p = resolvePolicy({ priceGap: { warnPct: 1 } });

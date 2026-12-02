@@ -18,7 +18,7 @@ export interface HoldersInput {
   cg: CgTokenInfoAttrs | null;
   cgSource: Source | null;
   topHolders?: { data: CgTopHolders; source: Source } | null;
-  rpc?: { accounts: LargestAccount[]; supplyRaw: string; sources: Source[] } | null;
+  rpc?: { accounts: LargestAccount[]; supplyRaw: string; sources: Source[]; holderCount?: number | null } | null;
   policy: Policy;
 }
 
@@ -75,10 +75,10 @@ export function checkHolders(i: HoldersInput): CheckResult {
     return {
       ...base,
       status: grade(pctWallets),
-      value: { top10Pct: pctWallets, top10PctInclProgramAccounts: pctAll, programOwnedPct: vaultPct, method: 'solana_rpc_largest_accounts', accounts: i.rpc.accounts.slice(0, 20) },
-      display: `top 10 wallets hold ${fmtPct(pctWallets, 1)}`,
-      detail: `CoinGecko has no holder data yet; on-chain, the 10 largest wallet-owned accounts hold ${fmtPct(pctWallets, 1)} of supply (program-owned accounts such as pool vaults or bonding curves hold another ${fmtPct(vaultPct, 1)}).${trustNote}`,
-      sources: [...(i.cgSource ? [i.cgSource] : []), ...i.rpc.sources],
+      value: { top10Pct: pctWallets, top10PctInclProgramAccounts: pctAll, programOwnedPct: vaultPct, holderCount: i.rpc.holderCount ?? null, method: 'solana_rpc_largest_accounts', accounts: i.rpc.accounts.slice(0, 20) },
+      display: `top 10 wallets hold ${fmtPct(pctWallets, 1)}${i.rpc.holderCount ? ` · ${i.rpc.holderCount.toLocaleString('en-US')} holders` : ''}`,
+      detail: `CoinGecko has no holder data yet; on-chain${i.rpc.holderCount ? ` (${i.rpc.holderCount.toLocaleString('en-US')} token accounts with a balance)` : ''}, the 10 largest wallet-owned accounts hold ${fmtPct(pctWallets, 1)} of supply (program-owned accounts such as pool vaults or bonding curves hold another ${fmtPct(vaultPct, 1)}).${trustNote}`,
+      sources: [...i.rpc.sources, ...(i.cgSource ? [i.cgSource] : [])],
     };
   }
   return {

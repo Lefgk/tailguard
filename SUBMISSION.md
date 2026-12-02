@@ -6,7 +6,7 @@
 
 **Track:** AI Agents with CoinGecko Data
 
-**Live demo:** this repository (runs locally with zero keys: `pnpm install && pnpm dev`)
+**Live demo:** https://tailguard-one.vercel.app (also runs locally with zero keys: `pnpm install && pnpm dev`)
 
 ## Description
 
@@ -41,7 +41,7 @@ On-chain token price, token info, token pools, new_pools, trending_pools and sea
 - [x] "Data provided by CoinGecko" attribution on every view with CoinGecko data
 - [x] Solana mainnet data (RPC reads + simulation only)
 - [x] README, quickstart, screenshots, MIT license
-- [ ] Push to a public GitHub repo (no remote yet)
+- [ ] Make https://github.com/Lefgk/tailguard public (it is private now)
 - [ ] Record the 3-min demo video — link: ________
 - [ ] Post on X tagging @CoinGecko and @SuperteamDAO from `@<your X handle>`
 - [ ] Submit on Superteam Earn before 15 Dec 2026 23:59 UTC

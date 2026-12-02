@@ -4,6 +4,8 @@
 
 ![Swap preflight](docs/screenshots/1-swap-preflight.png)
 
+**Live demo:** https://tailguard-one.vercel.app (keyless tier, so a full token report can take up to ~60 s)
+
 ## The problem
 
 Long-tail Solana tokens launch by the thousand every day. Before a human or an AI agent buys one, it needs to know: is the quote fair, is there real liquidity, can the issuer still mint or freeze, who holds the supply, and will the transaction even succeed? Today that means six tabs and guesswork. LLM agents make it worse: they will happily invent a number.
@@ -146,6 +148,17 @@ Real unedited outputs: [`docs/sample-runs.md`](docs/sample-runs.md).
 | `pnpm test` | Unit tests on fixtures recorded from live keyless responses (`pnpm record-fixtures` refreshes them) |
 | `pnpm smoke` / `pnpm mcp:smoke` | Live end-to-end checks |
 | `pnpm typecheck` / `pnpm build` | Types / production web build |
+
+## Deploy (Vercel)
+
+The console and API deploy as a prebuilt Vercel bundle (Build Output API): the Vite app is static and the Hono API runs as one Node function.
+
+```bash
+pnpm vercel:build                       # writes .vercel/output (static + functions/api.func)
+vercel deploy --prebuilt --prod         # needs a linked Vercel project
+```
+
+Keys stay server-side: set `COINGECKO_API_KEY`, `COINGECKO_API_TIER` and `SOLANA_RPC_URL` as Vercel environment variables, then redeploy. Nothing is bundled into the client. On Vercel the scout returns briefs without writing them (read-only filesystem).
 
 ## Attribution
 

@@ -23,7 +23,9 @@
     "record-fixtures": "tsx scripts/record-fixtures.ts",
     "screenshots": "tsx scripts/screenshots.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p web/tsconfig.json",
-    "build": "pnpm typecheck && vite build"
+    "build": "pnpm typecheck && vite build",
+    "vercel:build": "node scripts/vercel-build.mjs",
+    "vercel:deploy": "pnpm vercel:build && vercel deploy --prebuilt --prod"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
@@ -43,6 +45,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "concurrently": "^10.0.7",
+    "esbuild": "^0.28.2",
     "playwright": "^1.65.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -43,5 +43,5 @@ On-chain token price, token info, token pools, new_pools, trending_pools and sea
 - [x] README, quickstart, screenshots, MIT license
 - [ ] Make https://github.com/Lefgk/tailguard public (it is private now)
 - [ ] Record the 3-min demo video — link: ________
-- [ ] Post on X tagging @CoinGecko and @SuperteamDAO from `@<your X handle>`
+- [ ] Post on X tagging @coingecko_api and @superteam from `@<your X handle>`
 - [ ] Submit on Superteam Earn before 15 Dec 2026 23:59 UTC

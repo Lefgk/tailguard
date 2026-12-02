@@ -59,6 +59,8 @@ if (want('scout')) {
   await settle(page, '.table');
   // expand the first BLOCK row to show its sourced checks
   if (!TOKEN) TOKEN = (await page.locator('tr.row-block .mono').first().textContent().catch(() => null)) ?? '';
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })); // hash nav keeps the previous page's scroll
+  await page.waitForTimeout(200);
   await page.screenshot({ path: `${OUT}/4-scout-feed.png` });
   console.log('saved 4-scout-feed.png');
 }

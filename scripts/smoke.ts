@@ -17,7 +17,8 @@ let fails = 0;
 async function step(name: string, fn: () => Promise<string>) {
   const t0 = Date.now();
   try {
-    console.log(`✓ ${name} (${Date.now() - t0 < 0 ? 0 : ((Date.now() - t0) / 1000).toFixed(1)}s): ${await fn()}`);
+    const out = await fn();
+    console.log(`✓ ${name} (${((Date.now() - t0) / 1000).toFixed(1)}s): ${out}`);
   } catch (e) {
     fails++;
     console.log(`✗ ${name}: ${errMsg(e)}`);

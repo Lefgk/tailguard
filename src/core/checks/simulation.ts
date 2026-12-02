@@ -20,11 +20,29 @@ export interface SimulationInput {
   policy: Policy;
   /** Set when building or simulating failed for a data-source reason (not a tx failure). */
   error?: string;
+  /** Extra context appended to the detail (e.g. a slippage re-quote happened). */
+  note?: string;
+}
+
+/** Jupiter v6 aggregator error codes (from its public IDL) that show up as "custom program error: 0x…". */
+const JUP_ERRORS: Record<string, string> = {
+  '0x1771': 'SlippageToleranceExceeded — the route output fell below your slippage limit',
+  '0x1770': 'EmptyRoute',
+  '0x1772': 'InvalidCalculation',
+  '0x1773': 'MissingPlatformFeeAccount',
+  '0x1778': 'NotEnoughAccountKeys',
+};
+
+/** True when the simulation failed only because the price moved past the slippage limit (worth one fresh re-quote). */
+export function isSlippageFailure(sim: SimulationValue): boolean {
+  return (sim.logs ?? []).some((l) => /JUP6Lkb.*custom program error: 0x1771/.test(l));
 }
 
 /** Extracts a short human reason from simulation logs / err. */
 export function simFailureReason(sim: SimulationValue): string {
   const logs = sim.logs ?? [];
+  const jup = logs.map((l) => /JUP6Lkb\S* failed: custom program error: (0x[0-9a-f]+)/i.exec(l)?.[1]).find(Boolean);
+  if (jup && JUP_ERRORS[jup]) return `Jupiter error ${jup}: ${JUP_ERRORS[jup]}`;
   // Prefer the program's own error message ("Program log: Error: Account is frozen") over generic "failed: custom program error".
   const errLine =
     logs.find((l) => /^Program log: (Error|AnchorError)/i.test(l)) ?? [...logs].reverse().find((l) => /Error|failed|insufficient/i.test(l));
@@ -59,7 +77,7 @@ export function checkSimulation(i: SimulationInput): CheckResult {
       status: 'pass',
       value: { success: true, unitsConsumed: sim.unitsConsumed ?? null, deltas, logsTail },
       display: `succeeds · ${sim.unitsConsumed?.toLocaleString('en-US') ?? '?'} CU${deltaText ? ` · ${deltaText}` : ''}`,
-      detail: `The exact swap transaction succeeds in simulation for ${i.wallet}${deltaText ? ` with balance changes ${deltaText}` : ''}.`,
+      detail: `The exact swap transaction succeeds in simulation for ${i.wallet}${deltaText ? ` with balance changes ${deltaText}` : ''}.${i.note ? ` ${i.note}` : ''}`,
     };
   }
   const reason = simFailureReason(sim);
@@ -68,6 +86,6 @@ export function checkSimulation(i: SimulationInput): CheckResult {
     status: i.policy.simulation.onFailure,
     value: { success: false, err: sim.err, reason, unitsConsumed: sim.unitsConsumed ?? null, deltas, logsTail },
     display: `FAILS: ${reason.slice(0, 80)}`,
-    detail: `The swap transaction fails in simulation for this wallet: ${reason}.`,
+    detail: `The swap transaction fails in simulation for this wallet: ${reason}.${i.note ? ` ${i.note}` : ''}`,
   };
 }

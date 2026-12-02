@@ -1,0 +1,2439 @@
+{
+  "kind": "scout_brief",
+  "generatedAt": "2026-12-02T04:11:19.619Z",
+  "tier": {
+    "coingecko": "keyless",
+    "label": "GeckoTerminal public API by CoinGecko (keyless)",
+    "rpc": "api.mainnet-beta.solana.com"
+  },
+  "probe": {
+    "inputMint": "So11111111111111111111111111111111111111112",
+    "amountSol": 0.25
+  },
+  "counts": {
+    "candidates": 17,
+    "screened": 8,
+    "BLOCK": 2,
+    "WARN": 3,
+    "ALLOW": 3
+  },
+  "feedSources": [
+    {
+      "kind": "geckoterminal",
+      "label": "CoinGecko onchain · new pools",
+      "url": "https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=base_token,quote_token&page=1"
+    },
+    {
+      "kind": "geckoterminal",
+      "label": "CoinGecko onchain · trending pools",
+      "url": "https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?include=base_token,quote_token&duration=1h"
+    }
+  ],
+  "items": [
+    {
+      "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+      "symbol": "CLAUDIA",
+      "name": "Claudia",
+      "origin": "trending_pools",
+      "pool": {
+        "address": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+        "name": "CLAUDIA / SOL",
+        "dex": "pumpswap",
+        "createdAt": "2026-10-07T01:44:30Z",
+        "reserveUsd": 633805.8145,
+        "url": "https://www.geckoterminal.com/solana/pools/Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr"
+      },
+      "verdict": "ALLOW",
+      "summary": "ALLOW: all checks passed under the active policy.",
+      "reasons": [],
+      "checks": [
+        {
+          "id": "price_gap",
+          "title": "Quote vs market price",
+          "subject": "SOL→CLAUDIA",
+          "critical": true,
+          "threshold": "warn > 2%, block > 5%",
+          "status": "pass",
+          "value": {
+            "gapPct": 1.4203942949975021,
+            "inUsd": 18.053332876933094,
+            "outUsd": 17.796904366692228,
+            "inPriceUsd": 72.21333150773238,
+            "outPriceUsd": 0.01688229739655592,
+            "impliedOutPriceUsd": 0.017125547699060453,
+            "inUi": 0.25,
+            "outUi": 1054.175504
+          },
+          "display": "1.42%",
+          "detail": "The quote is within 1.42% of CoinGecko market prices ($18.05 in → $17.80 out).",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token price (USD)",
+              "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or"
+            }
+          ]
+        },
+        {
+          "id": "price_impact",
+          "title": "Price impact",
+          "critical": true,
+          "threshold": "warn > 1%, block > 5%",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "priceImpactPct": 0.5673056602359828,
+            "hops": 1,
+            "venues": "Pump.fun Amm"
+          },
+          "display": "0.57%",
+          "detail": "This trade moves the price by 0.57% along a 1-hop route (Pump.fun Amm)."
+        },
+        {
+          "id": "liquidity",
+          "title": "Liquidity",
+          "subject": "CLAUDIA",
+          "critical": true,
+          "status": "pass",
+          "value": {
+            "totalReserveUsd": 1418089.9749,
+            "poolCount": 20,
+            "deepestPool": {
+              "address": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+              "name": "CLAUDIA / SOL",
+              "reserveUsd": 642387.4975,
+              "dex": "pumpswap"
+            },
+            "tradeUsd": 18.053332876933094,
+            "tradePctOfDeepestPool": 0.002810349352562406
+          },
+          "display": "$1.42M total · trade = <0.01% of deepest pool",
+          "threshold": "total: warn < $50.0K, block < $5.0K; trade/deepest pool: warn > 2%, block > 10%",
+          "detail": "20 pools hold $1.42M in total; the deepest (CLAUDIA / SOL on pumpswap) holds $642.4K. Your trade is <0.01% of that pool.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/pools?include=base_token,quote_token"
+            }
+          ]
+        },
+        {
+          "id": "authorities",
+          "title": "Mint & freeze authority",
+          "subject": "CLAUDIA",
+          "critical": true,
+          "threshold": "mint authority → warn, freeze authority → block, CoinGecko mismatch → warn",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token-2022",
+            "mintAuthority": null,
+            "freezeAuthority": null,
+            "coingecko": {
+              "mint_authority": "no",
+              "freeze_authority": "no"
+            },
+            "mismatches": [],
+            "trusted": null
+          },
+          "display": "mint: revoked · freeze: revoked",
+          "detail": "Both mint and freeze authority are revoked on-chain. CoinGecko token info agrees."
+        },
+        {
+          "id": "token2022_extensions",
+          "title": "Token-2022 extensions",
+          "subject": "CLAUDIA",
+          "critical": true,
+          "threshold": "permanentDelegate → block, transferHook → warn, fee: warn ≥ 1 bps, block ≥ 500 bps",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token-2022",
+            "flagged": [],
+            "other": [
+              "metadataPointer",
+              "tokenMetadata"
+            ],
+            "trusted": null
+          },
+          "display": "none risky",
+          "detail": "Token-2022 mint with no risky extensions enabled."
+        },
+        {
+          "id": "holders",
+          "title": "Holder concentration",
+          "subject": "CLAUDIA",
+          "critical": false,
+          "threshold": "top-10 share: warn > 50%, block > 80%",
+          "status": "pass",
+          "value": {
+            "top10Pct": 20.1899,
+            "holderCount": 18342,
+            "method": "coingecko_token_info",
+            "distribution": {
+              "top_10": "20.1899",
+              "11_20": "10.5084",
+              "21_40": "13.024",
+              "rest": "56.2777"
+            }
+          },
+          "display": "top 10 hold 20.2% · 18,342 holders",
+          "detail": "The 10 largest holders own 20.2% of supply across 18,342 holders.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/info"
+            }
+          ]
+        },
+        {
+          "id": "age",
+          "title": "Token / pool age",
+          "subject": "CLAUDIA",
+          "critical": false,
+          "threshold": "warn < 24 h",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/pools?include=base_token,quote_token"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "oldestPoolCreatedAt": "2026-10-07T01:44:30.000Z",
+            "ageHours": 1346.413793888889,
+            "deepestPoolAgeHours": 1346.413793888889,
+            "oldestPool": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr"
+          },
+          "display": "oldest pool 56 days old",
+          "detail": "The oldest of its top pools on CoinGecko was created 56 days ago (CLAUDIA / SOL)."
+        },
+        {
+          "id": "gt_score",
+          "title": "GeckoTerminal trust score",
+          "subject": "CLAUDIA",
+          "critical": false,
+          "threshold": "warn < 40 (0–100)",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "gtScore": 93.24675324675324,
+            "details": {
+              "pool": 88.571,
+              "transaction": 100,
+              "creation": 100,
+              "info": 100,
+              "holders": 93.75
+            },
+            "verified": true
+          },
+          "display": "93.2 / 100",
+          "detail": "GT score 93.2/100 (pool, transactions, creation, info and holders)."
+        },
+        {
+          "id": "honeypot",
+          "title": "Honeypot flag",
+          "subject": "CLAUDIA",
+          "critical": false,
+          "threshold": "flagged → block",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/info"
+            }
+          ],
+          "status": "unknown",
+          "value": {
+            "isHoneypot": "unknown"
+          },
+          "display": "unknown",
+          "detail": "CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test."
+        }
+      ],
+      "memo": "**ALLOW** — CLAUDIA (2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM) — probe buy of 0.25 SOL\n\nNo check raised a warning under the active policy.\n\n**All checks:**\n- ✅ **Quote vs market price** (SOL→CLAUDIA): [1.42%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM&amount=250000000&slippageBps=100&swapMode=ExactIn) — The quote is within 1.42% of CoinGecko market prices ($18.05 in → $17.80 out). _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM&amount=250000000&slippageBps=100&swapMode=ExactIn) · [CoinGecko onchain · token price (USD)](https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or)\n- ✅ **Price impact**: [0.57%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM&amount=250000000&slippageBps=100&swapMode=ExactIn) — This trade moves the price by 0.57% along a 1-hop route (Pump.fun Amm). _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM&amount=250000000&slippageBps=100&swapMode=ExactIn)\n- ✅ **Liquidity** (CLAUDIA): [$1.42M total · trade = <0.01% of deepest pool](https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/pools?include=base_token,quote_token) — 20 pools hold $1.42M in total; the deepest (CLAUDIA / SOL on pumpswap) holds $642.4K. Your trade is <0.01% of that pool. _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/pools?include=base_token,quote_token)\n- ✅ **Mint & freeze authority** (CLAUDIA): [mint: revoked · freeze: revoked](https://explorer.solana.com/address/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM) — Both mint and freeze authority are revoked on-chain. CoinGecko token info agrees. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM) · [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/info)\n- ✅ **Token-2022 extensions** (CLAUDIA): [none risky](https://explorer.solana.com/address/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM) — Token-2022 mint with no risky extensions enabled. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM)\n- ✅ **Holder concentration** (CLAUDIA): [top 10 hold 20.2% · 18,342 holders](https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/info) — The 10 largest holders own 20.2% of supply across 18,342 holders. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/info)\n- ✅ **Token / pool age** (CLAUDIA): [oldest pool 56 days old](https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/pools?include=base_token,quote_token) — The oldest of its top pools on CoinGecko was created 56 days ago (CLAUDIA / SOL). _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/pools?include=base_token,quote_token)\n- ✅ **GeckoTerminal trust score** (CLAUDIA): [93.2 / 100](https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/info) — GT score 93.2/100 (pool, transactions, creation, info and holders). _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/info)\n- ❔ **Honeypot flag** (CLAUDIA): [unknown](https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/info) — CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM/info)\n\n_Data: GeckoTerminal public API by CoinGecko (keyless); Solana RPC api.mainnet-beta.solana.com; Jupiter quote API. Generated 2026-12-02T04:09:19.658Z. Data provided by [CoinGecko](https://www.coingecko.com/en/api). TailGuard never signs or sends transactions._"
+    },
+    {
+      "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+      "symbol": "USELESS",
+      "name": "USELESS COIN",
+      "origin": "trending_pools",
+      "pool": {
+        "address": "Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
+        "name": "USELESS / SOL",
+        "dex": "raydium",
+        "createdAt": "2026-05-01T00:03:14Z",
+        "reserveUsd": 2647758.0975,
+        "url": "https://www.geckoterminal.com/solana/pools/Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp"
+      },
+      "verdict": "ALLOW",
+      "summary": "ALLOW: all checks passed under the active policy.",
+      "reasons": [],
+      "checks": [
+        {
+          "id": "price_gap",
+          "title": "Quote vs market price",
+          "subject": "SOL→USELESS",
+          "critical": true,
+          "threshold": "warn > 2%, block > 5%",
+          "status": "pass",
+          "value": {
+            "gapPct": -0.2857341159328363,
+            "inUsd": 18.053332876933094,
+            "outUsd": 18.10491740802541,
+            "inPriceUsd": 72.21333150773238,
+            "outPriceUsd": 0.09127302585211439,
+            "impliedOutPriceUsd": 0.0910129707447726,
+            "inUi": 0.25,
+            "outUi": 198.36
+          },
+          "display": "-0.29%",
+          "detail": "The quote is within 0.29% of CoinGecko market prices ($18.05 in → $18.10 out).",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token price (USD)",
+              "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or"
+            }
+          ]
+        },
+        {
+          "id": "price_impact",
+          "title": "Price impact",
+          "critical": true,
+          "threshold": "warn > 1%, block > 5%",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "priceImpactPct": 0.2870263843336419,
+            "hops": 2,
+            "venues": "Phoenix, Scorch"
+          },
+          "display": "0.29%",
+          "detail": "This trade moves the price by 0.29% along a 2-hop route (Phoenix, Scorch)."
+        },
+        {
+          "id": "liquidity",
+          "title": "Liquidity",
+          "subject": "USELESS",
+          "critical": true,
+          "status": "pass",
+          "value": {
+            "totalReserveUsd": 3528194.6831000005,
+            "poolCount": 20,
+            "deepestPool": {
+              "address": "Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
+              "name": "USELESS / SOL",
+              "reserveUsd": 2647632.0309,
+              "dex": "raydium"
+            },
+            "tradeUsd": 18.053332876933094,
+            "tradePctOfDeepestPool": 0.0006818671426480775
+          },
+          "display": "$3.53M total · trade = <0.01% of deepest pool",
+          "threshold": "total: warn < $50.0K, block < $5.0K; trade/deepest pool: warn > 2%, block > 10%",
+          "detail": "20 pools hold $3.53M in total; the deepest (USELESS / SOL on raydium) holds $2.65M. Your trade is <0.01% of that pool.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/pools?include=base_token,quote_token"
+            }
+          ]
+        },
+        {
+          "id": "authorities",
+          "title": "Mint & freeze authority",
+          "subject": "USELESS",
+          "critical": true,
+          "threshold": "mint authority → warn, freeze authority → block, CoinGecko mismatch → warn",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token",
+            "mintAuthority": null,
+            "freezeAuthority": null,
+            "coingecko": {
+              "mint_authority": "no",
+              "freeze_authority": "no"
+            },
+            "mismatches": [],
+            "trusted": null
+          },
+          "display": "mint: revoked · freeze: revoked",
+          "detail": "Both mint and freeze authority are revoked on-chain. CoinGecko token info agrees."
+        },
+        {
+          "id": "token2022_extensions",
+          "title": "Token-2022 extensions",
+          "subject": "USELESS",
+          "critical": true,
+          "threshold": "permanentDelegate → block, transferHook → warn, fee: warn ≥ 1 bps, block ≥ 500 bps",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token",
+            "flagged": []
+          },
+          "display": "classic SPL Token (no extensions)",
+          "detail": "Classic SPL Token program — no Token-2022 extensions possible."
+        },
+        {
+          "id": "holders",
+          "title": "Holder concentration",
+          "subject": "USELESS",
+          "critical": false,
+          "threshold": "top-10 share: warn > 50%, block > 80%",
+          "status": "pass",
+          "value": {
+            "top10Pct": 38.1575,
+            "holderCount": 71053,
+            "method": "coingecko_token_info",
+            "distribution": {
+              "top_10": "38.1575",
+              "11_20": "13.0568",
+              "21_40": "10.5378",
+              "rest": "38.2479"
+            }
+          },
+          "display": "top 10 hold 38.2% · 71,053 holders",
+          "detail": "The 10 largest holders own 38.2% of supply across 71,053 holders.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/info"
+            }
+          ]
+        },
+        {
+          "id": "age",
+          "title": "Token / pool age",
+          "subject": "USELESS",
+          "critical": false,
+          "threshold": "warn < 24 h",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/pools?include=base_token,quote_token"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "oldestPoolCreatedAt": "2025-05-11T17:27:28.000Z",
+            "ageHours": 13666.714336388888,
+            "deepestPoolAgeHours": 5164.118225277778,
+            "oldestPool": "HsQGWEh3ib6w59rBh5n1jXmi8VXFBqKEjxozL6PGfcgb"
+          },
+          "display": "oldest pool 569 days old",
+          "detail": "The oldest of its top pools on CoinGecko was created 569 days ago (USELESS / SOL)."
+        },
+        {
+          "id": "gt_score",
+          "title": "GeckoTerminal trust score",
+          "subject": "USELESS",
+          "critical": false,
+          "threshold": "warn < 40 (0–100)",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "gtScore": 71.45558692829086,
+            "details": {
+              "pool": 100,
+              "transaction": 100,
+              "creation": 100,
+              "info": 100,
+              "holders": 68.75
+            },
+            "verified": true
+          },
+          "display": "71.5 / 100",
+          "detail": "GT score 71.5/100 (pool, transactions, creation, info and holders)."
+        },
+        {
+          "id": "honeypot",
+          "title": "Honeypot flag",
+          "subject": "USELESS",
+          "critical": false,
+          "threshold": "flagged → block",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/info"
+            }
+          ],
+          "status": "unknown",
+          "value": {
+            "isHoneypot": "unknown"
+          },
+          "display": "unknown",
+          "detail": "CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test."
+        }
+      ],
+      "memo": "**ALLOW** — USELESS (Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk) — probe buy of 0.25 SOL\n\nNo check raised a warning under the active policy.\n\n**All checks:**\n- ✅ **Quote vs market price** (SOL→USELESS): [-0.29%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk&amount=250000000&slippageBps=100&swapMode=ExactIn) — The quote is within 0.29% of CoinGecko market prices ($18.05 in → $18.10 out). _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk&amount=250000000&slippageBps=100&swapMode=ExactIn) · [CoinGecko onchain · token price (USD)](https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or)\n- ✅ **Price impact**: [0.29%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk&amount=250000000&slippageBps=100&swapMode=ExactIn) — This trade moves the price by 0.29% along a 2-hop route (Phoenix, Scorch). _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk&amount=250000000&slippageBps=100&swapMode=ExactIn)\n- ✅ **Liquidity** (USELESS): [$3.53M total · trade = <0.01% of deepest pool](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/pools?include=base_token,quote_token) — 20 pools hold $3.53M in total; the deepest (USELESS / SOL on raydium) holds $2.65M. Your trade is <0.01% of that pool. _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/pools?include=base_token,quote_token)\n- ✅ **Mint & freeze authority** (USELESS): [mint: revoked · freeze: revoked](https://explorer.solana.com/address/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk) — Both mint and freeze authority are revoked on-chain. CoinGecko token info agrees. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk) · [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/info)\n- ✅ **Token-2022 extensions** (USELESS): [classic SPL Token (no extensions)](https://explorer.solana.com/address/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk) — Classic SPL Token program — no Token-2022 extensions possible. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk)\n- ✅ **Holder concentration** (USELESS): [top 10 hold 38.2% · 71,053 holders](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/info) — The 10 largest holders own 38.2% of supply across 71,053 holders. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/info)\n- ✅ **Token / pool age** (USELESS): [oldest pool 569 days old](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/pools?include=base_token,quote_token) — The oldest of its top pools on CoinGecko was created 569 days ago (USELESS / SOL). _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/pools?include=base_token,quote_token)\n- ✅ **GeckoTerminal trust score** (USELESS): [71.5 / 100](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/info) — GT score 71.5/100 (pool, transactions, creation, info and holders). _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/info)\n- ❔ **Honeypot flag** (USELESS): [unknown](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/info) — CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk/info)\n\n_Data: GeckoTerminal public API by CoinGecko (keyless); Solana RPC api.mainnet-beta.solana.com; Jupiter quote API. Generated 2026-12-02T04:10:19.611Z. Data provided by [CoinGecko](https://www.coingecko.com/en/api). TailGuard never signs or sends transactions._"
+    },
+    {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "symbol": "Bonk",
+      "name": "Bonk",
+      "origin": "trending_pools",
+      "pool": {
+        "address": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+        "name": "Bonk / USDC",
+        "dex": "meteora",
+        "createdAt": "2026-05-01T01:08:20Z",
+        "reserveUsd": 259902.5614,
+        "url": "https://www.geckoterminal.com/solana/pools/31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777"
+      },
+      "verdict": "ALLOW",
+      "summary": "ALLOW: all checks passed under the active policy.",
+      "reasons": [],
+      "checks": [
+        {
+          "id": "price_gap",
+          "title": "Quote vs market price",
+          "subject": "SOL→Bonk",
+          "critical": true,
+          "threshold": "warn > 2%, block > 5%",
+          "status": "pass",
+          "value": {
+            "gapPct": -0.10243559059719969,
+            "inUsd": 18.053332876933094,
+            "outUsd": 18.07182591508806,
+            "inPriceUsd": 72.21333150773238,
+            "outPriceUsd": 0.000002135162914277259,
+            "impliedOutPriceUsd": 0.0000021329779856803193,
+            "inUi": 0.25,
+            "outUi": 8463909.61282
+          },
+          "display": "-0.10%",
+          "detail": "The quote is within 0.10% of CoinGecko market prices ($18.05 in → $18.07 out).",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token price (USD)",
+              "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or"
+            }
+          ]
+        },
+        {
+          "id": "price_impact",
+          "title": "Price impact",
+          "critical": true,
+          "threshold": "warn > 1%, block > 5%",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "priceImpactPct": 0,
+            "hops": 1,
+            "venues": "Whirlpool"
+          },
+          "display": "0.00%",
+          "detail": "This trade moves the price by 0.00% along a 1-hop route (Whirlpool)."
+        },
+        {
+          "id": "liquidity",
+          "title": "Liquidity",
+          "subject": "Bonk",
+          "critical": true,
+          "status": "pass",
+          "value": {
+            "totalReserveUsd": 814405.2398999998,
+            "poolCount": 20,
+            "deepestPool": {
+              "address": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+              "name": "Bonk / USDC",
+              "reserveUsd": 258361.7221,
+              "dex": "meteora"
+            },
+            "tradeUsd": 18.053332876933094,
+            "tradePctOfDeepestPool": 0.006987619036671955
+          },
+          "display": "$814.4K total · trade = <0.01% of deepest pool",
+          "threshold": "total: warn < $50.0K, block < $5.0K; trade/deepest pool: warn > 2%, block > 10%",
+          "detail": "20 pools hold $814.4K in total; the deepest (Bonk / USDC on meteora) holds $258.4K. Your trade is <0.01% of that pool.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?include=base_token,quote_token"
+            }
+          ]
+        },
+        {
+          "id": "authorities",
+          "title": "Mint & freeze authority",
+          "subject": "Bonk",
+          "critical": true,
+          "threshold": "mint authority → warn, freeze authority → block, CoinGecko mismatch → warn",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token",
+            "mintAuthority": null,
+            "freezeAuthority": null,
+            "coingecko": {
+              "mint_authority": "no",
+              "freeze_authority": "no"
+            },
+            "mismatches": [],
+            "trusted": null
+          },
+          "display": "mint: revoked · freeze: revoked",
+          "detail": "Both mint and freeze authority are revoked on-chain. CoinGecko token info agrees."
+        },
+        {
+          "id": "token2022_extensions",
+          "title": "Token-2022 extensions",
+          "subject": "Bonk",
+          "critical": true,
+          "threshold": "permanentDelegate → block, transferHook → warn, fee: warn ≥ 1 bps, block ≥ 500 bps",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token",
+            "flagged": []
+          },
+          "display": "classic SPL Token (no extensions)",
+          "detail": "Classic SPL Token program — no Token-2022 extensions possible."
+        },
+        {
+          "id": "holders",
+          "title": "Holder concentration",
+          "subject": "Bonk",
+          "critical": false,
+          "threshold": "top-10 share: warn > 50%, block > 80%",
+          "status": "pass",
+          "value": {
+            "top10Pct": 40.5764,
+            "holderCount": 1021022,
+            "method": "coingecko_token_info",
+            "distribution": {
+              "top_10": "40.5764",
+              "11_20": "9.8261",
+              "21_40": "11.7273",
+              "rest": "37.8702"
+            }
+          },
+          "display": "top 10 hold 40.6% · 1,021,022 holders",
+          "detail": "The 10 largest holders own 40.6% of supply across 1,021,022 holders.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info"
+            }
+          ]
+        },
+        {
+          "id": "age",
+          "title": "Token / pool age",
+          "subject": "Bonk",
+          "critical": false,
+          "threshold": "warn < 24 h",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?include=base_token,quote_token"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "oldestPoolCreatedAt": "2023-07-05T14:33:04.000Z",
+            "ageHours": 29893.62131111111,
+            "deepestPoolAgeHours": 5163.033533333333,
+            "oldestPool": "3ne4mWqdYuNiYrYZC9TrA3FcfuFdErghH97vNPbjicr1"
+          },
+          "display": "oldest pool 1246 days old",
+          "detail": "The oldest of its top pools on CoinGecko was created 1246 days ago (Bonk / SOL)."
+        },
+        {
+          "id": "gt_score",
+          "title": "GeckoTerminal trust score",
+          "subject": "Bonk",
+          "critical": false,
+          "threshold": "warn < 40 (0–100)",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "gtScore": 61.89872544571345,
+            "details": {
+              "pool": 62.857,
+              "transaction": 100,
+              "creation": 100,
+              "info": 100,
+              "holders": 75
+            },
+            "verified": true
+          },
+          "display": "61.9 / 100",
+          "detail": "GT score 61.9/100 (pool, transactions, creation, info and holders)."
+        },
+        {
+          "id": "honeypot",
+          "title": "Honeypot flag",
+          "subject": "Bonk",
+          "critical": false,
+          "threshold": "flagged → block",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info"
+            }
+          ],
+          "status": "unknown",
+          "value": {
+            "isHoneypot": "unknown"
+          },
+          "display": "unknown",
+          "detail": "CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test."
+        }
+      ],
+      "memo": "**ALLOW** — Bonk (DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263) — probe buy of 0.25 SOL\n\nNo check raised a warning under the active policy.\n\n**All checks:**\n- ✅ **Quote vs market price** (SOL→Bonk): [-0.10%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&amount=250000000&slippageBps=100&swapMode=ExactIn) — The quote is within 0.10% of CoinGecko market prices ($18.05 in → $18.07 out). _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&amount=250000000&slippageBps=100&swapMode=ExactIn) · [CoinGecko onchain · token price (USD)](https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or)\n- ✅ **Price impact**: [0.00%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&amount=250000000&slippageBps=100&swapMode=ExactIn) — This trade moves the price by 0.00% along a 1-hop route (Whirlpool). _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&amount=250000000&slippageBps=100&swapMode=ExactIn)\n- ✅ **Liquidity** (Bonk): [$814.4K total · trade = <0.01% of deepest pool](https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?include=base_token,quote_token) — 20 pools hold $814.4K in total; the deepest (Bonk / USDC on meteora) holds $258.4K. Your trade is <0.01% of that pool. _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?include=base_token,quote_token)\n- ✅ **Mint & freeze authority** (Bonk): [mint: revoked · freeze: revoked](https://explorer.solana.com/address/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263) — Both mint and freeze authority are revoked on-chain. CoinGecko token info agrees. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263) · [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info)\n- ✅ **Token-2022 extensions** (Bonk): [classic SPL Token (no extensions)](https://explorer.solana.com/address/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263) — Classic SPL Token program — no Token-2022 extensions possible. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263)\n- ✅ **Holder concentration** (Bonk): [top 10 hold 40.6% · 1,021,022 holders](https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info) — The 10 largest holders own 40.6% of supply across 1,021,022 holders. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info)\n- ✅ **Token / pool age** (Bonk): [oldest pool 1246 days old](https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?include=base_token,quote_token) — The oldest of its top pools on CoinGecko was created 1246 days ago (Bonk / SOL). _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?include=base_token,quote_token)\n- ✅ **GeckoTerminal trust score** (Bonk): [61.9 / 100](https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info) — GT score 61.9/100 (pool, transactions, creation, info and holders). _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info)\n- ❔ **Honeypot flag** (Bonk): [unknown](https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info) — CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info)\n\n_Data: GeckoTerminal public API by CoinGecko (keyless); Solana RPC api.mainnet-beta.solana.com; Jupiter quote API. Generated 2026-12-02T04:10:20.720Z. Data provided by [CoinGecko](https://www.coingecko.com/en/api). TailGuard never signs or sends transactions._"
+    },
+    {
+      "mint": "HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC",
+      "symbol": "SCRAP",
+      "name": "Scrap",
+      "origin": "new_pools",
+      "pool": {
+        "address": "FQX9uCLojUQeKQp8iKEdNJGDy7s65sTEC1aR1YJUWmsA",
+        "name": "SCRAP / SOL",
+        "dex": "meteora-dbc",
+        "createdAt": "2026-12-02T04:04:54Z",
+        "reserveUsd": 28356.6275,
+        "url": "https://www.geckoterminal.com/solana/pools/FQX9uCLojUQeKQp8iKEdNJGDy7s65sTEC1aR1YJUWmsA"
+      },
+      "verdict": "WARN",
+      "summary": "WARN: Liquidity (SCRAP) warn; Token / pool age (SCRAP) warn",
+      "reasons": [
+        {
+          "id": "liquidity",
+          "title": "Liquidity",
+          "subject": "SCRAP",
+          "status": "warn",
+          "detail": "1 pool holds $28.4K in total; the deepest (SCRAP / SOL on meteora-dbc) holds $28.4K. Your trade is 0.06% of that pool. That is below the $50.0K policy floor."
+        },
+        {
+          "id": "age",
+          "title": "Token / pool age",
+          "subject": "SCRAP",
+          "status": "warn",
+          "detail": "Very new: its oldest listed pool was created only 4 min ago (SCRAP / SOL). New tokens have little track record."
+        }
+      ],
+      "checks": [
+        {
+          "id": "price_gap",
+          "title": "Quote vs market price",
+          "subject": "SOL→SCRAP",
+          "critical": true,
+          "threshold": "warn > 2%, block > 5%",
+          "status": "pass",
+          "value": {
+            "gapPct": -0.02358382518316771,
+            "inUsd": 18.053332876933094,
+            "outUsd": 18.057590543398526,
+            "inPriceUsd": 72.21333150773238,
+            "outPriceUsd": 0.000028530533131531722,
+            "impliedOutPriceUsd": 0.000028523806126959156,
+            "inUi": 0.25,
+            "outUi": 632921.595266
+          },
+          "display": "-0.02%",
+          "detail": "The quote is within 0.02% of CoinGecko market prices ($18.05 in → $18.06 out).",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token price (USD)",
+              "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or"
+            }
+          ]
+        },
+        {
+          "id": "price_impact",
+          "title": "Price impact",
+          "critical": true,
+          "threshold": "warn > 1%, block > 5%",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "priceImpactPct": 0.4800461152606389,
+            "hops": 1,
+            "venues": "Dynamic Bonding Curve"
+          },
+          "display": "0.48%",
+          "detail": "This trade moves the price by 0.48% along a 1-hop route (Dynamic Bonding Curve)."
+        },
+        {
+          "id": "liquidity",
+          "title": "Liquidity",
+          "subject": "SCRAP",
+          "critical": true,
+          "status": "warn",
+          "value": {
+            "totalReserveUsd": 28378.6698,
+            "poolCount": 1,
+            "deepestPool": {
+              "address": "FQX9uCLojUQeKQp8iKEdNJGDy7s65sTEC1aR1YJUWmsA",
+              "name": "SCRAP / SOL",
+              "reserveUsd": 28378.6698,
+              "dex": "meteora-dbc"
+            },
+            "tradeUsd": 18.053332876933094,
+            "tradePctOfDeepestPool": 0.0636158530479575
+          },
+          "display": "$28.4K total · trade = 0.06% of deepest pool",
+          "threshold": "total: warn < $50.0K, block < $5.0K; trade/deepest pool: warn > 2%, block > 10%",
+          "detail": "1 pool holds $28.4K in total; the deepest (SCRAP / SOL on meteora-dbc) holds $28.4K. Your trade is 0.06% of that pool. That is below the $50.0K policy floor.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/pools?include=base_token,quote_token"
+            }
+          ]
+        },
+        {
+          "id": "authorities",
+          "title": "Mint & freeze authority",
+          "subject": "SCRAP",
+          "critical": true,
+          "threshold": "mint authority → warn, freeze authority → block, CoinGecko mismatch → warn",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token-2022",
+            "mintAuthority": null,
+            "freezeAuthority": null,
+            "coingecko": {
+              "mint_authority": "no",
+              "freeze_authority": "no"
+            },
+            "mismatches": [],
+            "trusted": null
+          },
+          "display": "mint: revoked · freeze: revoked",
+          "detail": "Both mint and freeze authority are revoked on-chain. CoinGecko token info agrees."
+        },
+        {
+          "id": "token2022_extensions",
+          "title": "Token-2022 extensions",
+          "subject": "SCRAP",
+          "critical": true,
+          "threshold": "permanentDelegate → block, transferHook → warn, fee: warn ≥ 1 bps, block ≥ 500 bps",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token-2022",
+            "flagged": [],
+            "other": [
+              "metadataPointer",
+              "tokenMetadata"
+            ],
+            "trusted": null
+          },
+          "display": "none risky",
+          "detail": "Token-2022 mint with no risky extensions enabled."
+        },
+        {
+          "id": "holders",
+          "title": "Holder concentration",
+          "subject": "SCRAP",
+          "critical": false,
+          "threshold": "top-10 share: warn > 50%, block > 80%",
+          "status": "pass",
+          "value": {
+            "top10Pct": 0.5100253889493,
+            "top10PctInclProgramAccounts": 96.6323729915984,
+            "programOwnedPct": 96.1733476026491,
+            "holderCount": 81,
+            "method": "solana_rpc_largest_accounts",
+            "accounts": [
+              {
+                "address": "FbMaCicwNsUt3ByHsLtKPWebSWqjYNTUV8HD3px1PTso",
+                "amountRaw": "961733476026491",
+                "owner": "FhVo3mqL8PW5pH5U2CN4XE33DokiyZnUwuGpH2hmHLuM",
+                "ownerOnCurve": false
+              },
+              {
+                "address": "FwDYCusCpZ7NKQSPZFqiVrAHK9pntr3AAgMN9rLPShjx",
+                "amountRaw": "510253889493",
+                "owner": "jVF9BYcY8wCvRtRTnEnTYeCXhFpVbZMjZJGqZBcumeG",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "HkUifzD3RQGWzKscyhZoxLj1Gvbv9wwNyjjdPmTuf5Tt",
+                "amountRaw": "510000000000",
+                "owner": "AkgmcL2YNW2ZCvZMuLo5sZXc1azV9vNtz5XtSbUizKoq",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "HbmNy78sCiDUP78oKNCL3sqxufFhoa9Wzbm7VZiGPWcP",
+                "amountRaw": "510000000000",
+                "owner": "HWZ5afmhHYCSi71WtT6v5q6Rcc1WCkAtUX5Z1H46GAQx",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "HYftE9JQLrEaE6XAdAMZcz7K8MhVErsNtJh3Qbq5k2VP",
+                "amountRaw": "510000000000",
+                "owner": "CjSDb9mxVHMiatvr5hVKZSx9PeKACH8vxWQnctqGhzoY",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "HRrKoHJpGHZos5FrAoC6obftiHFHoXLAkPd1JRHRxQ6y",
+                "amountRaw": "510000000000",
+                "owner": "Fpmp52GSkCY5MUj6NSYmfKJnbrUAFCpwLu1bWzAXspJ5",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "H8x8mnKqbxazy2mzckS4TfB6xWi647hYJt1TEXSQmbKk",
+                "amountRaw": "510000000000",
+                "owner": "ENKLXyFKCHSwtBZGnT6UYePxsWMKzpLd8K5Sp6deCH9k",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "GkENvrPrzZKpXadTbKbZ1qtgRLxiCr4e4PU7su5Mqq4J",
+                "amountRaw": "510000000000",
+                "owner": "9nAMSLShLpshU7GW582PLTrzZnpNr8z1VA8x61H2ej7j",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "GeSCx6TjytTiDMxfZecj7VdqtTK4VbidXsADL9ztX2RG",
+                "amountRaw": "510000000000",
+                "owner": "9HTdLVuQGqVBBD4UwqaGgunMEbrwdivZiPaR1SP5nza",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "GMdVg1wjtaviGcNBwgAbB4hFsweSUDYeMPczT7QsFa95",
+                "amountRaw": "510000000000",
+                "owner": "4hBF7UUrALZ6h8GfhzmePwM3qQeVqFVbHeT6hUQcLhYc",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "GF8bGrLrRtK5psUo2fHZ4PMrMdtMmRhNnbrsGBqsasDk",
+                "amountRaw": "510000000000",
+                "owner": "5YhMr957e9Z8BLNmqEGxkKLgaDpQzcXUyJVWCaAqFpSi",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "G6szP7dtCwhfe7e5xtfiL1TK3FuARh97aihJriKp8rAz",
+                "amountRaw": "510000000000",
+                "owner": "4wuEqRjJKJKTpRsajuhzEShf6SRifhdpAHukJ9o2BTWh",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "EkLuBD9SdYQcw1QkAnnEdk7bayiAquLjoMvPd8vTYTA3",
+                "amountRaw": "510000000000",
+                "owner": "CUneBHCVXjXofHp9cWa8opyF1ug2pBMyeYm2jZCsaYXC",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "Ei3gx1PKUFLAGAMCRb4KALqvr2cX2FF7svUoen668fmq",
+                "amountRaw": "510000000000",
+                "owner": "6s1rw1pTS5qYw7nUy9ZqibqhrsRiwXHB5436WDjGGLeS",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "Eh47iv7qpQ8jWr6PZHabvce1gbeCfb8M5Qhvfv3DsaVB",
+                "amountRaw": "510000000000",
+                "owner": "3ecyCCcmpUDYM2gpwpkLsfrRaH6sdq9D1eMd4LXm8ccb",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "EdXykNNUncxxFfoxK6AhRo2kW5T6QRN4tdYDCrdedN9A",
+                "amountRaw": "510000000000",
+                "owner": "6czoqVjbmVwRMz1CCQC1PaUY6Cmsrhxv8MWyRRuRekGi",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "ERBS8xJpoMMe26amDPJ2C6SWDPpGF63nySikuNKRP7Nr",
+                "amountRaw": "510000000000",
+                "owner": "3HvyUGiqWcX5YJLLgq9S3wCe9piUxoCNmkbMzCwvXHiY",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "E7M1Ea94XxSTSasnPxnjtKky4YBkQZAoLN9CRbz98LZQ",
+                "amountRaw": "510000000000",
+                "owner": "FdvNfaXTuHetY6B9efJNuCaHdMziK4d2NkmuxdnBRdQ1",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "E2zPAXZP4z6WKtMRCJQyQCvU8TaBXTkGDP2VLZ2J51sk",
+                "amountRaw": "510000000000",
+                "owner": "5dobiLihaNyYzmmiGkJSpRs2tWXeWT5mCh5PeUdG14vi",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "DzZn3k1BVWHFJztHtpAEtWPJmyzqpxFtHKeSKzvZSxua",
+                "amountRaw": "510000000000",
+                "owner": "4GPMmLxRbsAqpjqwMmy2sTYe3cA8YJeSmQ4y9utJHouf",
+                "ownerOnCurve": true
+              }
+            ]
+          },
+          "display": "top 10 wallets hold 0.5% · 81 holders",
+          "detail": "CoinGecko has no holder data yet; on-chain (81 token accounts with a balance), the 10 largest wallet-owned accounts hold 0.5% of supply (program-owned accounts such as pool vaults or bonding curves hold another 96.2%).",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getProgramAccounts",
+              "label": "Solana RPC · getProgramAccounts (all token accounts of this mint)",
+              "url": "https://explorer.solana.com/address/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/info"
+            }
+          ]
+        },
+        {
+          "id": "age",
+          "title": "Token / pool age",
+          "subject": "SCRAP",
+          "critical": false,
+          "threshold": "warn < 24 h",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/pools?include=base_token,quote_token"
+            }
+          ],
+          "status": "warn",
+          "value": {
+            "oldestPoolCreatedAt": "2026-12-02T04:04:54.000Z",
+            "ageHours": 0.05967777777777778,
+            "deepestPoolAgeHours": 0.05967777777777778,
+            "oldestPool": "FQX9uCLojUQeKQp8iKEdNJGDy7s65sTEC1aR1YJUWmsA"
+          },
+          "display": "oldest pool 4 min old",
+          "detail": "Very new: its oldest listed pool was created only 4 min ago (SCRAP / SOL). New tokens have little track record."
+        },
+        {
+          "id": "gt_score",
+          "title": "GeckoTerminal trust score",
+          "subject": "SCRAP",
+          "critical": false,
+          "threshold": "warn < 40 (0–100)",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "gtScore": 47.01298701298702,
+            "details": {
+              "pool": 54.286,
+              "transaction": 0,
+              "creation": 0,
+              "info": 60,
+              "holders": 56.25
+            },
+            "verified": false
+          },
+          "display": "47.0 / 100",
+          "detail": "GT score 47.0/100 (pool, transactions, creation, info and holders)."
+        },
+        {
+          "id": "honeypot",
+          "title": "Honeypot flag",
+          "subject": "SCRAP",
+          "critical": false,
+          "threshold": "flagged → block",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/info"
+            }
+          ],
+          "status": "unknown",
+          "value": {
+            "isHoneypot": "unknown"
+          },
+          "display": "unknown",
+          "detail": "CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test."
+        }
+      ],
+      "memo": "**WARN** — SCRAP (HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC) — probe buy of 0.25 SOL\n\n**Why it needs a second look:**\n- ⚠️ Liquidity (SCRAP): 1 pool holds $28.4K in total; the deepest (SCRAP / SOL on meteora-dbc) holds $28.4K. Your trade is 0.06% of that pool. That is below the $50.0K policy floor.\n- ⚠️ Token / pool age (SCRAP): Very new: its oldest listed pool was created only 4 min ago (SCRAP / SOL). New tokens have little track record.\n\n**All checks:**\n- ✅ **Quote vs market price** (SOL→SCRAP): [-0.02%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC&amount=250000000&slippageBps=100&swapMode=ExactIn) — The quote is within 0.02% of CoinGecko market prices ($18.05 in → $18.06 out). _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC&amount=250000000&slippageBps=100&swapMode=ExactIn) · [CoinGecko onchain · token price (USD)](https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or)\n- ✅ **Price impact**: [0.48%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC&amount=250000000&slippageBps=100&swapMode=ExactIn) — This trade moves the price by 0.48% along a 1-hop route (Dynamic Bonding Curve). _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC&amount=250000000&slippageBps=100&swapMode=ExactIn)\n- ⚠️ **Liquidity** (SCRAP): [$28.4K total · trade = 0.06% of deepest pool](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/pools?include=base_token,quote_token) — 1 pool holds $28.4K in total; the deepest (SCRAP / SOL on meteora-dbc) holds $28.4K. Your trade is 0.06% of that pool. That is below the $50.0K policy floor. _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/pools?include=base_token,quote_token)\n- ✅ **Mint & freeze authority** (SCRAP): [mint: revoked · freeze: revoked](https://explorer.solana.com/address/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC) — Both mint and freeze authority are revoked on-chain. CoinGecko token info agrees. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC) · [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/info)\n- ✅ **Token-2022 extensions** (SCRAP): [none risky](https://explorer.solana.com/address/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC) — Token-2022 mint with no risky extensions enabled. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC)\n- ✅ **Holder concentration** (SCRAP): [top 10 wallets hold 0.5% · 81 holders](https://explorer.solana.com/address/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC) — CoinGecko has no holder data yet; on-chain (81 token accounts with a balance), the 10 largest wallet-owned accounts hold 0.5% of supply (program-owned accounts such as pool vaults or bonding curves hold another 96.2%). _Sources:_ [Solana RPC · getProgramAccounts (all token accounts of this mint)](https://explorer.solana.com/address/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC) · [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/info)\n- ⚠️ **Token / pool age** (SCRAP): [oldest pool 4 min old](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/pools?include=base_token,quote_token) — Very new: its oldest listed pool was created only 4 min ago (SCRAP / SOL). New tokens have little track record. _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/pools?include=base_token,quote_token)\n- ✅ **GeckoTerminal trust score** (SCRAP): [47.0 / 100](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/info) — GT score 47.0/100 (pool, transactions, creation, info and holders). _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/info)\n- ❔ **Honeypot flag** (SCRAP): [unknown](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/info) — CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC/info)\n\n_Data: GeckoTerminal public API by CoinGecko (keyless); Solana RPC api.mainnet-beta.solana.com; Jupiter quote API. Generated 2026-12-02T04:08:28.841Z. Data provided by [CoinGecko](https://www.coingecko.com/en/api). TailGuard never signs or sends transactions._"
+    },
+    {
+      "mint": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+      "symbol": "GRASS",
+      "name": "Grass",
+      "origin": "trending_pools",
+      "pool": {
+        "address": "6ScK5vYV7tbe8rR6Sc8gJwDzKkotNjRFzCe6YCw8Nfkg",
+        "name": "GRASS / SOL",
+        "dex": "orca",
+        "createdAt": "2026-05-01T00:06:28Z",
+        "reserveUsd": 78773.9135,
+        "url": "https://www.geckoterminal.com/solana/pools/6ScK5vYV7tbe8rR6Sc8gJwDzKkotNjRFzCe6YCw8Nfkg"
+      },
+      "verdict": "WARN",
+      "summary": "WARN: Mint & freeze authority (GRASS) warn",
+      "reasons": [
+        {
+          "id": "authorities",
+          "title": "Mint & freeze authority",
+          "subject": "GRASS",
+          "status": "warn",
+          "detail": "mint authority is still set (31rYartQwHeBMjAe2MgGpffGV57fQY3kug4BDN8tLGqQ) — supply can be inflated. CoinGecko token info agrees."
+        }
+      ],
+      "checks": [
+        {
+          "id": "price_gap",
+          "title": "Quote vs market price",
+          "subject": "SOL→GRASS",
+          "critical": true,
+          "threshold": "warn > 2%, block > 5%",
+          "status": "pass",
+          "value": {
+            "gapPct": -0.6332416053462608,
+            "inUsd": 18.053332876933094,
+            "outUsd": 18.16765409186149,
+            "inPriceUsd": 72.21333150773238,
+            "outPriceUsd": 0.36986266473659385,
+            "impliedOutPriceUsd": 0.3675352784391917,
+            "inUi": 0.25,
+            "outUi": 49.12
+          },
+          "display": "-0.63%",
+          "detail": "The quote is within 0.63% of CoinGecko market prices ($18.05 in → $18.17 out).",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token price (USD)",
+              "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or"
+            }
+          ]
+        },
+        {
+          "id": "price_impact",
+          "title": "Price impact",
+          "critical": true,
+          "threshold": "warn > 1%, block > 5%",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "priceImpactPct": 0,
+            "hops": 1,
+            "venues": "Scorch"
+          },
+          "display": "0.00%",
+          "detail": "This trade moves the price by 0.00% along a 1-hop route (Scorch)."
+        },
+        {
+          "id": "liquidity",
+          "title": "Liquidity",
+          "subject": "GRASS",
+          "critical": true,
+          "status": "pass",
+          "value": {
+            "totalReserveUsd": 451544.25560000003,
+            "poolCount": 20,
+            "deepestPool": {
+              "address": "GTJ2S27UL7yZ3TdTwpKjfNcxeEZRkRPHjpj5Fubwb8Mk",
+              "name": "GRASS / SOL",
+              "reserveUsd": 286054.97,
+              "dex": "raydium-clmm"
+            },
+            "tradeUsd": 18.053332876933094,
+            "tradePctOfDeepestPool": 0.0063111411337943525
+          },
+          "display": "$451.5K total · trade = <0.01% of deepest pool",
+          "threshold": "total: warn < $50.0K, block < $5.0K; trade/deepest pool: warn > 2%, block > 10%",
+          "detail": "20 pools hold $451.5K in total; the deepest (GRASS / SOL on raydium-clmm) holds $286.1K. Your trade is <0.01% of that pool.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/pools?include=base_token,quote_token"
+            }
+          ]
+        },
+        {
+          "id": "authorities",
+          "title": "Mint & freeze authority",
+          "subject": "GRASS",
+          "critical": true,
+          "threshold": "mint authority → warn, freeze authority → block, CoinGecko mismatch → warn",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/info"
+            }
+          ],
+          "status": "warn",
+          "value": {
+            "program": "spl-token",
+            "mintAuthority": "31rYartQwHeBMjAe2MgGpffGV57fQY3kug4BDN8tLGqQ",
+            "freezeAuthority": null,
+            "coingecko": {
+              "mint_authority": "yes",
+              "freeze_authority": "no"
+            },
+            "mismatches": [],
+            "trusted": null
+          },
+          "display": "mint: ACTIVE · freeze: revoked",
+          "detail": "mint authority is still set (31rYartQwHeBMjAe2MgGpffGV57fQY3kug4BDN8tLGqQ) — supply can be inflated. CoinGecko token info agrees."
+        },
+        {
+          "id": "token2022_extensions",
+          "title": "Token-2022 extensions",
+          "subject": "GRASS",
+          "critical": true,
+          "threshold": "permanentDelegate → block, transferHook → warn, fee: warn ≥ 1 bps, block ≥ 500 bps",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token",
+            "flagged": []
+          },
+          "display": "classic SPL Token (no extensions)",
+          "detail": "Classic SPL Token program — no Token-2022 extensions possible."
+        },
+        {
+          "id": "holders",
+          "title": "Holder concentration",
+          "subject": "GRASS",
+          "critical": false,
+          "threshold": "top-10 share: warn > 50%, block > 80%",
+          "status": "pass",
+          "value": {
+            "top10Pct": 49.5165,
+            "holderCount": 318609,
+            "method": "coingecko_token_info",
+            "distribution": {
+              "top_10": "49.5165",
+              "11_20": "10.0788",
+              "21_40": "12.278",
+              "rest": "28.1267"
+            }
+          },
+          "display": "top 10 hold 49.5% · 318,609 holders",
+          "detail": "The 10 largest holders own 49.5% of supply across 318,609 holders.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/info"
+            }
+          ]
+        },
+        {
+          "id": "age",
+          "title": "Token / pool age",
+          "subject": "GRASS",
+          "critical": false,
+          "threshold": "warn < 24 h",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/pools?include=base_token,quote_token"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "oldestPoolCreatedAt": "2024-10-28T11:50:01.000Z",
+            "ageHours": 18352.32209638889,
+            "deepestPoolAgeHours": 5164.137929722222,
+            "oldestPool": "BVArdk9cmPfbXS5Wdsg9vaSBbEKwaXC6yXxtLRgXZrZH"
+          },
+          "display": "oldest pool 765 days old",
+          "detail": "The oldest of its top pools on CoinGecko was created 765 days ago (GRASS / SOL)."
+        },
+        {
+          "id": "gt_score",
+          "title": "GeckoTerminal trust score",
+          "subject": "GRASS",
+          "critical": false,
+          "threshold": "warn < 40 (0–100)",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "gtScore": 61.24675324675324,
+            "details": {
+              "pool": 37.143,
+              "transaction": 48,
+              "creation": 100,
+              "info": 100,
+              "holders": 81.25
+            },
+            "verified": true
+          },
+          "display": "61.2 / 100",
+          "detail": "GT score 61.2/100 (pool, transactions, creation, info and holders)."
+        },
+        {
+          "id": "honeypot",
+          "title": "Honeypot flag",
+          "subject": "GRASS",
+          "critical": false,
+          "threshold": "flagged → block",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/info"
+            }
+          ],
+          "status": "unknown",
+          "value": {
+            "isHoneypot": "unknown"
+          },
+          "display": "unknown",
+          "detail": "CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test."
+        }
+      ],
+      "memo": "**WARN** — GRASS (Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs) — probe buy of 0.25 SOL\n\n**Why it needs a second look:**\n- ⚠️ Mint & freeze authority (GRASS): mint authority is still set (31rYartQwHeBMjAe2MgGpffGV57fQY3kug4BDN8tLGqQ) — supply can be inflated. CoinGecko token info agrees.\n\n**All checks:**\n- ✅ **Quote vs market price** (SOL→GRASS): [-0.63%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&amount=250000000&slippageBps=100&swapMode=ExactIn) — The quote is within 0.63% of CoinGecko market prices ($18.05 in → $18.17 out). _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&amount=250000000&slippageBps=100&swapMode=ExactIn) · [CoinGecko onchain · token price (USD)](https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or)\n- ✅ **Price impact**: [0.00%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&amount=250000000&slippageBps=100&swapMode=ExactIn) — This trade moves the price by 0.00% along a 1-hop route (Scorch). _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&amount=250000000&slippageBps=100&swapMode=ExactIn)\n- ✅ **Liquidity** (GRASS): [$451.5K total · trade = <0.01% of deepest pool](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/pools?include=base_token,quote_token) — 20 pools hold $451.5K in total; the deepest (GRASS / SOL on raydium-clmm) holds $286.1K. Your trade is <0.01% of that pool. _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/pools?include=base_token,quote_token)\n- ⚠️ **Mint & freeze authority** (GRASS): [mint: ACTIVE · freeze: revoked](https://explorer.solana.com/address/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs) — mint authority is still set (31rYartQwHeBMjAe2MgGpffGV57fQY3kug4BDN8tLGqQ) — supply can be inflated. CoinGecko token info agrees. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs) · [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/info)\n- ✅ **Token-2022 extensions** (GRASS): [classic SPL Token (no extensions)](https://explorer.solana.com/address/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs) — Classic SPL Token program — no Token-2022 extensions possible. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs)\n- ✅ **Holder concentration** (GRASS): [top 10 hold 49.5% · 318,609 holders](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/info) — The 10 largest holders own 49.5% of supply across 318,609 holders. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/info)\n- ✅ **Token / pool age** (GRASS): [oldest pool 765 days old](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/pools?include=base_token,quote_token) — The oldest of its top pools on CoinGecko was created 765 days ago (GRASS / SOL). _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/pools?include=base_token,quote_token)\n- ✅ **GeckoTerminal trust score** (GRASS): [61.2 / 100](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/info) — GT score 61.2/100 (pool, transactions, creation, info and holders). _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/info)\n- ❔ **Honeypot flag** (GRASS): [unknown](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/info) — CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs/info)\n\n_Data: GeckoTerminal public API by CoinGecko (keyless); Solana RPC api.mainnet-beta.solana.com; Jupiter quote API. Generated 2026-12-02T04:09:20.547Z. Data provided by [CoinGecko](https://www.coingecko.com/en/api). TailGuard never signs or sends transactions._"
+    },
+    {
+      "mint": "F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4",
+      "symbol": "Warren",
+      "name": "Warren Currency",
+      "origin": "trending_pools",
+      "pool": {
+        "address": "3xwCGDWimy9xYBiWBbjwfhsSMsVbVdGMFeapBBbve391",
+        "name": "Warren / BRK.Bx",
+        "dex": "raydium",
+        "createdAt": "2026-12-01T23:17:45Z",
+        "reserveUsd": 133807.0012,
+        "url": "https://www.geckoterminal.com/solana/pools/3xwCGDWimy9xYBiWBbjwfhsSMsVbVdGMFeapBBbve391"
+      },
+      "verdict": "WARN",
+      "summary": "WARN: Quote vs market price (SOL→Warren) warn; Token / pool age (Warren) warn",
+      "reasons": [
+        {
+          "id": "price_gap",
+          "title": "Quote vs market price",
+          "subject": "SOL→Warren",
+          "status": "warn",
+          "detail": "The quote is 6.94% better than CoinGecko market prices, which usually means one price is stale or thinly traded."
+        },
+        {
+          "id": "age",
+          "title": "Token / pool age",
+          "subject": "Warren",
+          "status": "warn",
+          "detail": "Very new: its oldest listed pool was created only 4.9 h ago (Warren / BRK.Bx). New tokens have little track record."
+        }
+      ],
+      "checks": [
+        {
+          "id": "price_gap",
+          "title": "Quote vs market price",
+          "subject": "SOL→Warren",
+          "critical": true,
+          "threshold": "warn > 2%, block > 5%",
+          "status": "warn",
+          "value": {
+            "gapPct": -6.944364228414337,
+            "inUsd": 18.053332876933094,
+            "outUsd": 19.3070220672754,
+            "inPriceUsd": 72.21333150773238,
+            "outPriceUsd": 0.07848574191387167,
+            "impliedOutPriceUsd": 0.07338932021348965,
+            "inUi": 0.25,
+            "outUi": 245.994006
+          },
+          "display": "-6.94%",
+          "detail": "The quote is 6.94% better than CoinGecko market prices, which usually means one price is stale or thinly traded.",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token price (USD)",
+              "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or"
+            }
+          ]
+        },
+        {
+          "id": "price_impact",
+          "title": "Price impact",
+          "critical": true,
+          "threshold": "warn > 1%, block > 5%",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "priceImpactPct": 0.37104755443633214,
+            "hops": 2,
+            "venues": "Meteora DLMM, Raydium CP"
+          },
+          "display": "0.37%",
+          "detail": "This trade moves the price by 0.37% along a 2-hop route (Meteora DLMM, Raydium CP)."
+        },
+        {
+          "id": "liquidity",
+          "title": "Liquidity",
+          "subject": "Warren",
+          "critical": true,
+          "status": "pass",
+          "value": {
+            "totalReserveUsd": 330745.72419999994,
+            "poolCount": 20,
+            "deepestPool": {
+              "address": "HkPnLFyrPhFWyC1XTuaEEPMY7n4gDtu4zKDNsZc3Gjv7",
+              "name": "Warren / SOL",
+              "reserveUsd": 162586.7888,
+              "dex": "meteora"
+            },
+            "tradeUsd": 18.053332876933094,
+            "tradePctOfDeepestPool": 0.011103812929807427
+          },
+          "display": "$330.7K total · trade = 0.01% of deepest pool",
+          "threshold": "total: warn < $50.0K, block < $5.0K; trade/deepest pool: warn > 2%, block > 10%",
+          "detail": "20 pools hold $330.7K in total; the deepest (Warren / SOL on meteora) holds $162.6K. Your trade is 0.01% of that pool.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/pools?include=base_token,quote_token"
+            }
+          ]
+        },
+        {
+          "id": "authorities",
+          "title": "Mint & freeze authority",
+          "subject": "Warren",
+          "critical": true,
+          "threshold": "mint authority → warn, freeze authority → block, CoinGecko mismatch → warn",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token",
+            "mintAuthority": null,
+            "freezeAuthority": null,
+            "coingecko": {
+              "mint_authority": null,
+              "freeze_authority": null
+            },
+            "mismatches": [],
+            "trusted": null
+          },
+          "display": "mint: revoked · freeze: revoked",
+          "detail": "Both mint and freeze authority are revoked on-chain. No CoinGecko authority data was available to cross-check."
+        },
+        {
+          "id": "token2022_extensions",
+          "title": "Token-2022 extensions",
+          "subject": "Warren",
+          "critical": true,
+          "threshold": "permanentDelegate → block, transferHook → warn, fee: warn ≥ 1 bps, block ≥ 500 bps",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token",
+            "flagged": []
+          },
+          "display": "classic SPL Token (no extensions)",
+          "detail": "Classic SPL Token program — no Token-2022 extensions possible."
+        },
+        {
+          "id": "holders",
+          "title": "Holder concentration",
+          "subject": "Warren",
+          "critical": false,
+          "threshold": "top-10 share: warn > 50%, block > 80%",
+          "status": "pass",
+          "value": {
+            "top10Pct": 19.0668,
+            "holderCount": 5867,
+            "method": "coingecko_token_info",
+            "distribution": {
+              "top_10": "19.0668",
+              "11_20": "7.5619",
+              "21_40": "9.528",
+              "rest": "63.8433"
+            }
+          },
+          "display": "top 10 hold 19.1% · 5,867 holders",
+          "detail": "The 10 largest holders own 19.1% of supply across 5,867 holders.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/info"
+            }
+          ]
+        },
+        {
+          "id": "age",
+          "title": "Token / pool age",
+          "subject": "Warren",
+          "critical": false,
+          "threshold": "warn < 24 h",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/pools?include=base_token,quote_token"
+            }
+          ],
+          "status": "warn",
+          "value": {
+            "oldestPoolCreatedAt": "2026-12-01T23:17:39.000Z",
+            "ageHours": 4.864788888888889,
+            "deepestPoolAgeHours": 3.660066666666667,
+            "oldestPool": "9HA5TEV9ais9wYC4EapfU1yFrSvdWn8zmNKCA7oDhG3K"
+          },
+          "display": "oldest pool 4.9 h old",
+          "detail": "Very new: its oldest listed pool was created only 4.9 h ago (Warren / BRK.Bx). New tokens have little track record."
+        },
+        {
+          "id": "gt_score",
+          "title": "GeckoTerminal trust score",
+          "subject": "Warren",
+          "critical": false,
+          "threshold": "warn < 40 (0–100)",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "gtScore": 64.88103896103897,
+            "details": {
+              "pool": 48.571,
+              "transaction": 100,
+              "creation": 0,
+              "info": 40,
+              "holders": 73.75
+            },
+            "verified": false
+          },
+          "display": "64.9 / 100",
+          "detail": "GT score 64.9/100 (pool, transactions, creation, info and holders)."
+        },
+        {
+          "id": "honeypot",
+          "title": "Honeypot flag",
+          "subject": "Warren",
+          "critical": false,
+          "threshold": "flagged → block",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/info"
+            }
+          ],
+          "status": "unknown",
+          "value": {
+            "isHoneypot": "unknown"
+          },
+          "display": "unknown",
+          "detail": "CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test."
+        }
+      ],
+      "memo": "**WARN** — Warren (F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4) — probe buy of 0.25 SOL\n\n**Why it needs a second look:**\n- ⚠️ Quote vs market price (SOL→Warren): The quote is 6.94% better than CoinGecko market prices, which usually means one price is stale or thinly traded.\n- ⚠️ Token / pool age (Warren): Very new: its oldest listed pool was created only 4.9 h ago (Warren / BRK.Bx). New tokens have little track record.\n\n**All checks:**\n- ⚠️ **Quote vs market price** (SOL→Warren): [-6.94%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4&amount=250000000&slippageBps=100&swapMode=ExactIn) — The quote is 6.94% better than CoinGecko market prices, which usually means one price is stale or thinly traded. _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4&amount=250000000&slippageBps=100&swapMode=ExactIn) · [CoinGecko onchain · token price (USD)](https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or)\n- ✅ **Price impact**: [0.37%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4&amount=250000000&slippageBps=100&swapMode=ExactIn) — This trade moves the price by 0.37% along a 2-hop route (Meteora DLMM, Raydium CP). _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4&amount=250000000&slippageBps=100&swapMode=ExactIn)\n- ✅ **Liquidity** (Warren): [$330.7K total · trade = 0.01% of deepest pool](https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/pools?include=base_token,quote_token) — 20 pools hold $330.7K in total; the deepest (Warren / SOL on meteora) holds $162.6K. Your trade is 0.01% of that pool. _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/pools?include=base_token,quote_token)\n- ✅ **Mint & freeze authority** (Warren): [mint: revoked · freeze: revoked](https://explorer.solana.com/address/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4) — Both mint and freeze authority are revoked on-chain. No CoinGecko authority data was available to cross-check. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4) · [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/info)\n- ✅ **Token-2022 extensions** (Warren): [classic SPL Token (no extensions)](https://explorer.solana.com/address/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4) — Classic SPL Token program — no Token-2022 extensions possible. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4)\n- ✅ **Holder concentration** (Warren): [top 10 hold 19.1% · 5,867 holders](https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/info) — The 10 largest holders own 19.1% of supply across 5,867 holders. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/info)\n- ⚠️ **Token / pool age** (Warren): [oldest pool 4.9 h old](https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/pools?include=base_token,quote_token) — Very new: its oldest listed pool was created only 4.9 h ago (Warren / BRK.Bx). New tokens have little track record. _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/pools?include=base_token,quote_token)\n- ✅ **GeckoTerminal trust score** (Warren): [64.9 / 100](https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/info) — GT score 64.9/100 (pool, transactions, creation, info and holders). _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/info)\n- ❔ **Honeypot flag** (Warren): [unknown](https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/info) — CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4/info)\n\n_Data: GeckoTerminal public API by CoinGecko (keyless); Solana RPC api.mainnet-beta.solana.com; Jupiter quote API. Generated 2026-12-02T04:09:32.240Z. Data provided by [CoinGecko](https://www.coingecko.com/en/api). TailGuard never signs or sends transactions._"
+    },
+    {
+      "mint": "HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo",
+      "symbol": "APPLE",
+      "name": "Golden Apple",
+      "origin": "new_pools",
+      "pool": {
+        "address": "6vNN17TJgSfHXxAL8EM7euarj6eTXVvExE6NYNV73JkE",
+        "name": "APPLE / SOL",
+        "dex": "meteora-dbc",
+        "createdAt": "2026-12-02T04:04:59Z",
+        "reserveUsd": 20753.9472,
+        "url": "https://www.geckoterminal.com/solana/pools/6vNN17TJgSfHXxAL8EM7euarj6eTXVvExE6NYNV73JkE"
+      },
+      "verdict": "BLOCK",
+      "summary": "BLOCK: Price impact block; Liquidity (APPLE) block; Quote vs market price (SOL→APPLE) warn",
+      "reasons": [
+        {
+          "id": "price_impact",
+          "title": "Price impact",
+          "status": "block",
+          "detail": "This trade alone moves the price by 98.59% — the pools on this route are thin for this size."
+        },
+        {
+          "id": "liquidity",
+          "title": "Liquidity",
+          "subject": "APPLE",
+          "status": "block",
+          "detail": "2 pools hold $1.8K in total; the deepest (APPLE / SOL on meteora-damm-v2) holds $1.8K. Your trade is 0.98% of that pool. That is below the $5.0K policy floor."
+        },
+        {
+          "id": "price_gap",
+          "title": "Quote vs market price",
+          "subject": "SOL→APPLE",
+          "status": "warn",
+          "detail": "The quote is 43095.89% better than CoinGecko market prices, which usually means one price is stale or thinly traded."
+        },
+        {
+          "id": "holders",
+          "title": "Holder concentration",
+          "subject": "APPLE",
+          "status": "warn",
+          "detail": "CoinGecko has no holder data yet; on-chain (194 token accounts with a balance), the 10 largest wallet-owned accounts hold 66.8% of supply (program-owned accounts such as pool vaults or bonding curves hold another 28.6%)."
+        },
+        {
+          "id": "age",
+          "title": "Token / pool age",
+          "subject": "APPLE",
+          "status": "warn",
+          "detail": "Very new: its oldest listed pool was created only 3 min ago (APPLE / SOL). New tokens have little track record."
+        }
+      ],
+      "checks": [
+        {
+          "id": "price_gap",
+          "title": "Quote vs market price",
+          "subject": "SOL→APPLE",
+          "critical": true,
+          "threshold": "warn > 2%, block > 5%",
+          "status": "warn",
+          "value": {
+            "gapPct": -43095.89460558933,
+            "inUsd": 18.053332876933094,
+            "outUsd": 7798.298642316228,
+            "inPriceUsd": 72.21333150773238,
+            "outPriceUsd": 0.000028874541572134257,
+            "impliedOutPriceUsd": 6.6845569088869e-8,
+            "inUi": 0.25,
+            "outUi": 270075236.444345
+          },
+          "display": "-43095.89%",
+          "detail": "The quote is 43095.89% better than CoinGecko market prices, which usually means one price is stale or thinly traded.",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token price (USD)",
+              "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or"
+            }
+          ]
+        },
+        {
+          "id": "price_impact",
+          "title": "Price impact",
+          "critical": true,
+          "threshold": "warn > 1%, block > 5%",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            }
+          ],
+          "status": "block",
+          "value": {
+            "priceImpactPct": 98.58753476966098,
+            "hops": 1,
+            "venues": "Meteora DAMM v2"
+          },
+          "display": "98.59%",
+          "detail": "This trade alone moves the price by 98.59% — the pools on this route are thin for this size."
+        },
+        {
+          "id": "liquidity",
+          "title": "Liquidity",
+          "subject": "APPLE",
+          "critical": true,
+          "status": "block",
+          "value": {
+            "totalReserveUsd": 1834.7223,
+            "poolCount": 2,
+            "deepestPool": {
+              "address": "9YyBaZnj7EVrQefpwthK8JuSwCgYQex6c9sCv9Y47TBv",
+              "name": "APPLE / SOL",
+              "reserveUsd": 1834.7223,
+              "dex": "meteora-damm-v2"
+            },
+            "tradeUsd": 18.053332876933094,
+            "tradePctOfDeepestPool": 0.9839817653567025
+          },
+          "display": "$1.8K total · trade = 0.98% of deepest pool",
+          "threshold": "total: warn < $50.0K, block < $5.0K; trade/deepest pool: warn > 2%, block > 10%",
+          "detail": "2 pools hold $1.8K in total; the deepest (APPLE / SOL on meteora-damm-v2) holds $1.8K. Your trade is 0.98% of that pool. That is below the $5.0K policy floor.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/pools?include=base_token,quote_token"
+            }
+          ]
+        },
+        {
+          "id": "authorities",
+          "title": "Mint & freeze authority",
+          "subject": "APPLE",
+          "critical": true,
+          "threshold": "mint authority → warn, freeze authority → block, CoinGecko mismatch → warn",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token-2022",
+            "mintAuthority": null,
+            "freezeAuthority": null,
+            "coingecko": {
+              "mint_authority": "no",
+              "freeze_authority": "no"
+            },
+            "mismatches": [],
+            "trusted": null
+          },
+          "display": "mint: revoked · freeze: revoked",
+          "detail": "Both mint and freeze authority are revoked on-chain. CoinGecko token info agrees."
+        },
+        {
+          "id": "token2022_extensions",
+          "title": "Token-2022 extensions",
+          "subject": "APPLE",
+          "critical": true,
+          "threshold": "permanentDelegate → block, transferHook → warn, fee: warn ≥ 1 bps, block ≥ 500 bps",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token-2022",
+            "flagged": [],
+            "other": [
+              "metadataPointer",
+              "tokenMetadata"
+            ],
+            "trusted": null
+          },
+          "display": "none risky",
+          "detail": "Token-2022 mint with no risky extensions enabled."
+        },
+        {
+          "id": "holders",
+          "title": "Holder concentration",
+          "subject": "APPLE",
+          "critical": false,
+          "threshold": "top-10 share: warn > 50%, block > 80%",
+          "status": "warn",
+          "value": {
+            "top10Pct": 66.7770462757687,
+            "top10PctInclProgramAccounts": 95.19779466092581,
+            "programOwnedPct": 28.576080045493903,
+            "holderCount": 194,
+            "method": "solana_rpc_largest_accounts",
+            "accounts": [
+              {
+                "address": "9b6quSokPGsnJzZYXYakD16eq1ZDE2NUoPb8n3pznoUN",
+                "amountRaw": "573552489021481",
+                "owner": "DCwET8gjsAuBU3iiemTrYjU4XWnijGFuAVNxHZ4yi6BL",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "8miaa8bQQNK5WFbUNbdKbnKjtg8zfnaYs1GMzth6uSWw",
+                "amountRaw": "285760800454939",
+                "owner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+                "ownerOnCurve": false
+              },
+              {
+                "address": "He7koHCekWUQjBCh8Q8jtYw48okcNQ3XXsPXA9458QSm",
+                "amountRaw": "42165688024103",
+                "owner": "3pf8HsqbfXGWX9aKVXmLBxXXx9DMn93XfxbpQjS7VV5k",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "CMRL5UEe4ycS1tzpTEEis61T5eZc51tQqqrQ3h9sU8qA",
+                "amountRaw": "24990401100385",
+                "owner": "GRNQotYATPfJ4VAFhEPWHSCNQTF63dm2VNqgZbe1HhxJ",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "2JFuZpctxV5mPLMLV1HTnEmt7sYHdo2zPkwahc463xUE",
+                "amountRaw": "13383729906511",
+                "owner": "AjhraFkJ8D7UmMhvrLPctrdDXZtQaQfx5JEhWrH44gtr",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "AT6czCgbtGQpCm7Kvkz9omrrcuDSu9kBsvMZ2MSAb3fa",
+                "amountRaw": "3902410347548",
+                "owner": "FURrDAcbpHQVW3x4wzzNNKaJuQPqYN6aKHzbb211Dnzn",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "3L5WJTQQ3uG4BZmMPpNh8EvMVbQLk9Foihnz6B88gbgL",
+                "amountRaw": "2663674974308",
+                "owner": "FNvx8mA6untVn1gZbV1TXYwGk3ndjdXz5NZ2rk3BEQzk",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "Bof1chN3uoNxPG2g7f5wbennG8SSrw6azLkcjD5Per1C",
+                "amountRaw": "2358758549763",
+                "owner": "EKPUnWWAJ1TJeB3LqwcsKbqV76WPdpBPn7RqZLJVHM3X",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "AXbNdMRZSD2VgNcQ2hgc1bcjzwoZtrKWv3JRobrLSDkB",
+                "amountRaw": "1617555564531",
+                "owner": "5eJ48TT5aV7L8scrhsBFU1gtp5F48BXqzNwYbFi1h4Ch",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "FbgzcGGxSsfprq8iGvJVRa9oTVAa3YZhQqsPDZDCLnev",
+                "amountRaw": "1582438665689",
+                "owner": "97b2N8iVbGguNQi7np1rKDT2JgjuScp5ajH4N5fBwiKK",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "ESp2xuC4pAykVbMqUgqaRpmbwn5iHQwy2nPRWNDChUW2",
+                "amountRaw": "1553316603368",
+                "owner": "AMejjVB1u8ceDWS9jsSuHjNS4i13AG2CCLL6mYVMhCAy",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "7RZSGCVubd9au4dKPvQywxW4KoL4z8GZdgWsR4Jf5moB",
+                "amountRaw": "1533329378140",
+                "owner": "3wySUKHiD15kUD7sunNe1FQpogv2FK7Tw7TzSJyC9Ft8",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "4GSU9fauD7wgxnXnpKuPgXEpocYXoXcSVkV4rmcWGUE8",
+                "amountRaw": "1514324778016",
+                "owner": "B8w1b9dw7uD9mXCguU6xDsKtwfZEukEsC61Thi18zwKm",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "3qfhN8VYTj5sW81F29aWNar57tXXEkjPeAtQ2LrjEidc",
+                "amountRaw": "1480112247303",
+                "owner": "DHCCNbYiU98LEKz56qBsjJuYSKjUxDt5rmnLVsxw52Q9",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "DGzdHKoW1HKqYsv95v3YeaizCpWiZN9mreRiYbrZxEWQ",
+                "amountRaw": "1476737632632",
+                "owner": "GY3eMTrKRKz4za6KGWe3HpZQnhVDr7Z4FR7JjjNwowTL",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "8mgJobUp8CNBfpXESCYH9wa2npPZzxAVdPDUgUBMqBuG",
+                "amountRaw": "1397668946173",
+                "owner": "8WPDajoLakozdQcHcBWM12QN5Yr5WMUc6rjJbqnNirdW",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "Wz5y9a9anhbY3vCcuR1BuV6bRChgG2mYKKYv1yEgsVP",
+                "amountRaw": "1324974399544",
+                "owner": "2KQvEuNMg93dxzMBffMyNusvwb9cBLVYrRJg6NF71k4i",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "9cys9WJcrpXqak61UkfDB3co7qo9NoWtjxtt6NwksKoh",
+                "amountRaw": "1315500736995",
+                "owner": "DM46LBX3zKopHLmjRr6u9dajcSJey8JBesT1Y6zdDzEs",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "6CRAcqziN8K3Fu3KJxvZpUP2n9N6nufdQbF6ziMNEPCD",
+                "amountRaw": "1315081320025",
+                "owner": "AwtXzMz1CTwVSBi2yEiZJ6KUHoCY85fcgzM4dsyJk7zg",
+                "ownerOnCurve": true
+              },
+              {
+                "address": "8oCCrRwfFnA9QLUFizxB6UvVj1p6miJQV6zFm9yrqSFT",
+                "amountRaw": "1260746268786",
+                "owner": "9kdEDwRQuzfQXRjcF3RfcjwBjnTrNkSqnLbUnZQjcx75",
+                "ownerOnCurve": true
+              }
+            ]
+          },
+          "display": "top 10 wallets hold 66.8% · 194 holders",
+          "detail": "CoinGecko has no holder data yet; on-chain (194 token accounts with a balance), the 10 largest wallet-owned accounts hold 66.8% of supply (program-owned accounts such as pool vaults or bonding curves hold another 28.6%).",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getProgramAccounts",
+              "label": "Solana RPC · getProgramAccounts (all token accounts of this mint)",
+              "url": "https://explorer.solana.com/address/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/info"
+            }
+          ]
+        },
+        {
+          "id": "age",
+          "title": "Token / pool age",
+          "subject": "APPLE",
+          "critical": false,
+          "threshold": "warn < 24 h",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/pools?include=base_token,quote_token"
+            }
+          ],
+          "status": "warn",
+          "value": {
+            "oldestPoolCreatedAt": "2026-12-02T04:04:59.000Z",
+            "ageHours": 0.05801694444444445,
+            "deepestPoolAgeHours": 0.023294722222222224,
+            "oldestPool": "6vNN17TJgSfHXxAL8EM7euarj6eTXVvExE6NYNV73JkE"
+          },
+          "display": "oldest pool 3 min old",
+          "detail": "Very new: its oldest listed pool was created only 3 min ago (APPLE / SOL). New tokens have little track record."
+        },
+        {
+          "id": "gt_score",
+          "title": "GeckoTerminal trust score",
+          "subject": "APPLE",
+          "critical": false,
+          "threshold": "warn < 40 (0–100)",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "gtScore": 47.01298701298702,
+            "details": {
+              "pool": 54.286,
+              "transaction": 0,
+              "creation": 0,
+              "info": 60,
+              "holders": 56.25
+            },
+            "verified": false
+          },
+          "display": "47.0 / 100",
+          "detail": "GT score 47.0/100 (pool, transactions, creation, info and holders)."
+        },
+        {
+          "id": "honeypot",
+          "title": "Honeypot flag",
+          "subject": "APPLE",
+          "critical": false,
+          "threshold": "flagged → block",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/info"
+            }
+          ],
+          "status": "unknown",
+          "value": {
+            "isHoneypot": "unknown"
+          },
+          "display": "unknown",
+          "detail": "CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test."
+        }
+      ],
+      "memo": "**BLOCK** — APPLE (HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo) — probe buy of 0.25 SOL\n\n**Why it is blocked:**\n- ⛔ Price impact: This trade alone moves the price by 98.59% — the pools on this route are thin for this size.\n- ⛔ Liquidity (APPLE): 2 pools hold $1.8K in total; the deepest (APPLE / SOL on meteora-damm-v2) holds $1.8K. Your trade is 0.98% of that pool. That is below the $5.0K policy floor.\n- ⚠️ Quote vs market price (SOL→APPLE): The quote is 43095.89% better than CoinGecko market prices, which usually means one price is stale or thinly traded.\n- ⚠️ Holder concentration (APPLE): CoinGecko has no holder data yet; on-chain (194 token accounts with a balance), the 10 largest wallet-owned accounts hold 66.8% of supply (program-owned accounts such as pool vaults or bonding curves hold another 28.6%).\n- ⚠️ Token / pool age (APPLE): Very new: its oldest listed pool was created only 3 min ago (APPLE / SOL). New tokens have little track record.\n\n**All checks:**\n- ⚠️ **Quote vs market price** (SOL→APPLE): [-43095.89%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo&amount=250000000&slippageBps=100&swapMode=ExactIn) — The quote is 43095.89% better than CoinGecko market prices, which usually means one price is stale or thinly traded. _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo&amount=250000000&slippageBps=100&swapMode=ExactIn) · [CoinGecko onchain · token price (USD)](https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or)\n- ⛔ **Price impact**: [98.59%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo&amount=250000000&slippageBps=100&swapMode=ExactIn) — This trade alone moves the price by 98.59% — the pools on this route are thin for this size. _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo&amount=250000000&slippageBps=100&swapMode=ExactIn)\n- ⛔ **Liquidity** (APPLE): [$1.8K total · trade = 0.98% of deepest pool](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/pools?include=base_token,quote_token) — 2 pools hold $1.8K in total; the deepest (APPLE / SOL on meteora-damm-v2) holds $1.8K. Your trade is 0.98% of that pool. That is below the $5.0K policy floor. _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/pools?include=base_token,quote_token)\n- ✅ **Mint & freeze authority** (APPLE): [mint: revoked · freeze: revoked](https://explorer.solana.com/address/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo) — Both mint and freeze authority are revoked on-chain. CoinGecko token info agrees. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo) · [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/info)\n- ✅ **Token-2022 extensions** (APPLE): [none risky](https://explorer.solana.com/address/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo) — Token-2022 mint with no risky extensions enabled. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo)\n- ⚠️ **Holder concentration** (APPLE): [top 10 wallets hold 66.8% · 194 holders](https://explorer.solana.com/address/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo) — CoinGecko has no holder data yet; on-chain (194 token accounts with a balance), the 10 largest wallet-owned accounts hold 66.8% of supply (program-owned accounts such as pool vaults or bonding curves hold another 28.6%). _Sources:_ [Solana RPC · getProgramAccounts (all token accounts of this mint)](https://explorer.solana.com/address/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo) · [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/info)\n- ⚠️ **Token / pool age** (APPLE): [oldest pool 3 min old](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/pools?include=base_token,quote_token) — Very new: its oldest listed pool was created only 3 min ago (APPLE / SOL). New tokens have little track record. _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/pools?include=base_token,quote_token)\n- ✅ **GeckoTerminal trust score** (APPLE): [47.0 / 100](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/info) — GT score 47.0/100 (pool, transactions, creation, info and holders). _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/info)\n- ❔ **Honeypot flag** (APPLE): [unknown](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/info) — CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo/info)\n\n_Data: GeckoTerminal public API by CoinGecko (keyless); Solana RPC api.mainnet-beta.solana.com; Jupiter quote API. Generated 2026-12-02T04:08:27.861Z. Data provided by [CoinGecko](https://www.coingecko.com/en/api). TailGuard never signs or sends transactions._"
+    },
+    {
+      "mint": "daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or",
+      "symbol": "INFINITE",
+      "name": "FORTNITE INFINITE",
+      "origin": "trending_pools",
+      "pool": {
+        "address": "D4vs4bTfSRRPaew5uLSkxbsgSTxYqkGRJiokfNMwSHKt",
+        "name": "INFINITE / SOL",
+        "dex": "pumpswap",
+        "createdAt": "2026-11-30T14:04:26Z",
+        "reserveUsd": 39900.6383,
+        "url": "https://www.geckoterminal.com/solana/pools/D4vs4bTfSRRPaew5uLSkxbsgSTxYqkGRJiokfNMwSHKt"
+      },
+      "verdict": "BLOCK",
+      "summary": "BLOCK: Quote vs market price (SOL→INFINITE) block",
+      "reasons": [
+        {
+          "id": "price_gap",
+          "title": "Quote vs market price",
+          "subject": "SOL→INFINITE",
+          "status": "block",
+          "detail": "You would receive $16.22 of INFINITE for $18.05 of SOL: 10.13% below market."
+        }
+      ],
+      "checks": [
+        {
+          "id": "price_gap",
+          "title": "Quote vs market price",
+          "subject": "SOL→INFINITE",
+          "critical": true,
+          "threshold": "warn > 2%, block > 5%",
+          "status": "block",
+          "value": {
+            "gapPct": 10.128259286602818,
+            "inUsd": 18.053332876933094,
+            "outUsd": 16.2248445132838,
+            "inPriceUsd": 72.21333150773238,
+            "outPriceUsd": 0.0001862685631408047,
+            "impliedOutPriceUsd": 0.00020726043766618359,
+            "inUi": 0.25,
+            "outUi": 87104.577604
+          },
+          "display": "10.13%",
+          "detail": "You would receive $16.22 of INFINITE for $18.05 of SOL: 10.13% below market.",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token price (USD)",
+              "url": "https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or"
+            }
+          ]
+        },
+        {
+          "id": "price_impact",
+          "title": "Price impact",
+          "critical": true,
+          "threshold": "warn > 1%, block > 5%",
+          "sources": [
+            {
+              "kind": "jupiter",
+              "label": "Jupiter · swap quote",
+              "url": "https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or&amount=250000000&slippageBps=100&swapMode=ExactIn"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "priceImpactPct": 0.19342364592702507,
+            "hops": 1,
+            "venues": "Pump.fun Amm"
+          },
+          "display": "0.19%",
+          "detail": "This trade moves the price by 0.19% along a 1-hop route (Pump.fun Amm)."
+        },
+        {
+          "id": "liquidity",
+          "title": "Liquidity",
+          "subject": "INFINITE",
+          "critical": true,
+          "status": "pass",
+          "value": {
+            "totalReserveUsd": 88621.74340000002,
+            "poolCount": 20,
+            "deepestPool": {
+              "address": "D4vs4bTfSRRPaew5uLSkxbsgSTxYqkGRJiokfNMwSHKt",
+              "name": "INFINITE / SOL",
+              "reserveUsd": 41507.8998,
+              "dex": "pumpswap"
+            },
+            "tradeUsd": 18.053332876933094,
+            "tradePctOfDeepestPool": 0.0434937276131063
+          },
+          "display": "$88.6K total · trade = 0.04% of deepest pool",
+          "threshold": "total: warn < $50.0K, block < $5.0K; trade/deepest pool: warn > 2%, block > 10%",
+          "detail": "20 pools hold $88.6K in total; the deepest (INFINITE / SOL on pumpswap) holds $41.5K. Your trade is 0.04% of that pool.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/pools?include=base_token,quote_token"
+            }
+          ]
+        },
+        {
+          "id": "authorities",
+          "title": "Mint & freeze authority",
+          "subject": "INFINITE",
+          "critical": true,
+          "threshold": "mint authority → warn, freeze authority → block, CoinGecko mismatch → warn",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or"
+            },
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token-2022",
+            "mintAuthority": null,
+            "freezeAuthority": null,
+            "coingecko": {
+              "mint_authority": "no",
+              "freeze_authority": "no"
+            },
+            "mismatches": [],
+            "trusted": null
+          },
+          "display": "mint: revoked · freeze: revoked",
+          "detail": "Both mint and freeze authority are revoked on-chain. CoinGecko token info agrees."
+        },
+        {
+          "id": "token2022_extensions",
+          "title": "Token-2022 extensions",
+          "subject": "INFINITE",
+          "critical": true,
+          "threshold": "permanentDelegate → block, transferHook → warn, fee: warn ≥ 1 bps, block ≥ 500 bps",
+          "sources": [
+            {
+              "kind": "solana-rpc",
+              "method": "getAccountInfo",
+              "label": "Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com",
+              "url": "https://explorer.solana.com/address/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "program": "spl-token-2022",
+            "flagged": [],
+            "other": [
+              "metadataPointer",
+              "tokenMetadata"
+            ],
+            "trusted": null
+          },
+          "display": "none risky",
+          "detail": "Token-2022 mint with no risky extensions enabled."
+        },
+        {
+          "id": "holders",
+          "title": "Holder concentration",
+          "subject": "INFINITE",
+          "critical": false,
+          "threshold": "top-10 share: warn > 50%, block > 80%",
+          "status": "pass",
+          "value": {
+            "top10Pct": 30.3293,
+            "holderCount": 5891,
+            "method": "coingecko_token_info",
+            "distribution": {
+              "top_10": "30.3293",
+              "11_20": "8.2303",
+              "21_40": "9.6782",
+              "rest": "51.7622"
+            }
+          },
+          "display": "top 10 hold 30.3% · 5,891 holders",
+          "detail": "The 10 largest holders own 30.3% of supply across 5,891 holders.",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/info"
+            }
+          ]
+        },
+        {
+          "id": "age",
+          "title": "Token / pool age",
+          "subject": "INFINITE",
+          "critical": false,
+          "threshold": "warn < 24 h",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · top pools for token",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/pools?include=base_token,quote_token"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "oldestPoolCreatedAt": "2026-11-30T14:04:26.000Z",
+            "ageHours": 38.114893888888886,
+            "deepestPoolAgeHours": 38.114893888888886,
+            "oldestPool": "D4vs4bTfSRRPaew5uLSkxbsgSTxYqkGRJiokfNMwSHKt"
+          },
+          "display": "oldest pool 38.1 h old",
+          "detail": "The oldest of its top pools on CoinGecko was created 38.1 h ago (INFINITE / SOL)."
+        },
+        {
+          "id": "gt_score",
+          "title": "GeckoTerminal trust score",
+          "subject": "INFINITE",
+          "critical": false,
+          "threshold": "warn < 40 (0–100)",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/info"
+            }
+          ],
+          "status": "pass",
+          "value": {
+            "gtScore": 71.16883116883118,
+            "details": {
+              "pool": 54.286,
+              "transaction": 100,
+              "creation": 0,
+              "info": 40,
+              "holders": 80
+            },
+            "verified": false
+          },
+          "display": "71.2 / 100",
+          "detail": "GT score 71.2/100 (pool, transactions, creation, info and holders)."
+        },
+        {
+          "id": "honeypot",
+          "title": "Honeypot flag",
+          "subject": "INFINITE",
+          "critical": false,
+          "threshold": "flagged → block",
+          "sources": [
+            {
+              "kind": "geckoterminal",
+              "label": "CoinGecko onchain · token info",
+              "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/info"
+            }
+          ],
+          "status": "unknown",
+          "value": {
+            "isHoneypot": "unknown"
+          },
+          "display": "unknown",
+          "detail": "CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test."
+        }
+      ],
+      "memo": "**BLOCK** — INFINITE (daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or) — probe buy of 0.25 SOL\n\n**Why it is blocked:**\n- ⛔ Quote vs market price (SOL→INFINITE): You would receive $16.22 of INFINITE for $18.05 of SOL: 10.13% below market.\n\n**All checks:**\n- ⛔ **Quote vs market price** (SOL→INFINITE): [10.13%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or&amount=250000000&slippageBps=100&swapMode=ExactIn) — You would receive $16.22 of INFINITE for $18.05 of SOL: 10.13% below market. _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or&amount=250000000&slippageBps=100&swapMode=ExactIn) · [CoinGecko onchain · token price (USD)](https://api.geckoterminal.com/api/v2/simple/networks/solana/token_price/So11111111111111111111111111111111111111112,HgvruwNvueGDKCMidzDjKheqrxFqmX2sohrS5pqVfgeo,HKfXMoKsSP7dL2QSw9X8ybACCzeV4rki9Tbwh17UEttC,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs,F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263,daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or)\n- ✅ **Price impact**: [0.19%](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or&amount=250000000&slippageBps=100&swapMode=ExactIn) — This trade moves the price by 0.19% along a 1-hop route (Pump.fun Amm). _Sources:_ [Jupiter · swap quote](https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or&amount=250000000&slippageBps=100&swapMode=ExactIn)\n- ✅ **Liquidity** (INFINITE): [$88.6K total · trade = 0.04% of deepest pool](https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/pools?include=base_token,quote_token) — 20 pools hold $88.6K in total; the deepest (INFINITE / SOL on pumpswap) holds $41.5K. Your trade is 0.04% of that pool. _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/pools?include=base_token,quote_token)\n- ✅ **Mint & freeze authority** (INFINITE): [mint: revoked · freeze: revoked](https://explorer.solana.com/address/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or) — Both mint and freeze authority are revoked on-chain. CoinGecko token info agrees. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or) · [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/info)\n- ✅ **Token-2022 extensions** (INFINITE): [none risky](https://explorer.solana.com/address/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or) — Token-2022 mint with no risky extensions enabled. _Sources:_ [Solana RPC · getAccountInfo(mint, jsonParsed) via api.mainnet-beta.solana.com](https://explorer.solana.com/address/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or)\n- ✅ **Holder concentration** (INFINITE): [top 10 hold 30.3% · 5,891 holders](https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/info) — The 10 largest holders own 30.3% of supply across 5,891 holders. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/info)\n- ✅ **Token / pool age** (INFINITE): [oldest pool 38.1 h old](https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/pools?include=base_token,quote_token) — The oldest of its top pools on CoinGecko was created 38.1 h ago (INFINITE / SOL). _Sources:_ [CoinGecko onchain · top pools for token](https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/pools?include=base_token,quote_token)\n- ✅ **GeckoTerminal trust score** (INFINITE): [71.2 / 100](https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/info) — GT score 71.2/100 (pool, transactions, creation, info and holders). _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/info)\n- ❔ **Honeypot flag** (INFINITE): [unknown](https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/info) — CoinGecko has no honeypot verdict for this token (common on Solana). A swap simulation with a wallet is the stronger test. _Sources:_ [CoinGecko onchain · token info](https://api.geckoterminal.com/api/v2/networks/solana/tokens/daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or/info)\n\n_Data: GeckoTerminal public API by CoinGecko (keyless); Solana RPC api.mainnet-beta.solana.com; Jupiter quote API. Generated 2026-12-02T04:11:19.618Z. Data provided by [CoinGecko](https://www.coingecko.com/en/api). TailGuard never signs or sends transactions._"
+    }
+  ]
+}

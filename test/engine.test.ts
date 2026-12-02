@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { checkAuthorities } from '../src/core/checks/authorities';
 import { checkLiquidity } from '../src/core/checks/liquidity';
 import { checkPriceGap } from '../src/core/checks/priceGap';
-import { checkSimulation, simFailureReason } from '../src/core/checks/simulation';
+import { checkSimulation, isSlippageFailure, simFailureReason } from '../src/core/checks/simulation';
 import { toRaw, unknownResult } from '../src/core/checks/util';
 import { buildMemo } from '../src/core/memo';
 import { DEFAULT_POLICY, resolvePolicy } from '../src/core/policy';
@@ -39,6 +39,13 @@ describe('checkSimulation (simulateTransaction results recorded from mainnet)', 
     const r = checkSimulation({ wallet: simFrozen.meta.wallet, sim: simFrozen.data, sources: [simFrozen.meta.source], policy });
     expect(r.status).toBe('block');
     expect(simFailureReason(simFrozen.data)).toMatch(/frozen/i);
+  });
+
+  it('decodes Jupiter 0x1771 as slippage exceeded (eligible for one re-quote)', () => {
+    const sim = { ...simOk.data, err: { InstructionError: [3, { Custom: 6001 }] }, logs: [...(simOk.data.logs ?? []), 'Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 failed: custom program error: 0x1771'] };
+    expect(isSlippageFailure(sim)).toBe(true);
+    expect(simFailureReason(sim)).toMatch(/SlippageToleranceExceeded/);
+    expect(isSlippageFailure(simFrozen.data)).toBe(false);
   });
 
   it('no wallet → skipped, non-critical pass; RPC failure → unknown', () => {

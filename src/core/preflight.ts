@@ -2,7 +2,7 @@ import { cg } from './coingecko';
 import { dataTier } from './config';
 import { checkPriceGap } from './checks/priceGap';
 import { checkPriceImpact } from './checks/priceImpact';
-import { checkSimulation, type BalanceDelta } from './checks/simulation';
+import { checkSimulation, isSlippageFailure, type BalanceDelta } from './checks/simulation';
 import { fmtNum, fmtUsd, toRaw, toUi, unknownResult } from './checks/util';
 import { fetchTokenData, isFetched, tokenChecks, type TokenData } from './diligence';
 import { errMsg } from './http';
@@ -179,7 +179,16 @@ async function simulateSwap(quote: JupQuote, wallet: string, tdIn: TokenData, td
     }
     const addrs = groups.flatMap((g) => g.accounts);
     const pre = await rpc<{ value: any[] }>('getMultipleAccounts', [addrs, { encoding: 'jsonParsed', commitment: 'confirmed' }]);
-    const sim = await sol.simulate(built.data.swapTransaction, wallet, addrs);
+    let sim = await sol.simulate(built.data.swapTransaction, wallet, addrs);
+    let retryNote: string | undefined;
+    if (sim.data.err != null && isSlippageFailure(sim.data)) {
+      // Price moved between quote and simulation: re-quote once and simulate the fresh transaction.
+      const q2 = await jup.quote(quote.inputMint, quote.outputMint, quote.inAmount, quote.slippageBps, true);
+      const built2 = await jup.swapTx(q2.data, wallet);
+      sources.push(q2.source);
+      sim = await sol.simulate(built2.data.swapTransaction, wallet, addrs);
+      retryNote = 'First simulation exceeded slippage; re-quoted once and simulated the fresh transaction.';
+    }
     sources.push(sim.source);
     let k = 0;
     const deltas: BalanceDelta[] = groups.map((g) => {
@@ -196,7 +205,7 @@ async function simulateSwap(quote: JupQuote, wallet: string, tdIn: TokenData, td
       }
       return { label: g.label, mint: g.mint, account: g.accounts.join(','), pre: preSum, post: postSum, delta: preSum != null && postSum != null ? postSum - preSum : null };
     });
-    return checkSimulation({ wallet, sim: sim.data, deltas, sources, policy });
+    return checkSimulation({ wallet, sim: sim.data, deltas, sources, policy, note: retryNote });
   } catch (e) {
     if (e instanceof SourceError) sources.push(e.source);
     return checkSimulation({ wallet, sources, policy, error: errMsg(e) });

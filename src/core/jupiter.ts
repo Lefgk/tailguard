@@ -23,13 +23,13 @@ function headers(): Record<string, string> {
 }
 
 export const jup = {
-  async quote(inputMint: string, outputMint: string, amountRaw: string, slippageBps = 50): Promise<Fetched<JupQuote>> {
+  async quote(inputMint: string, outputMint: string, amountRaw: string, slippageBps = 50, fresh = false): Promise<Fetched<JupQuote>> {
     const base = getConfig().jupiterBase;
     setHostSpacing(new URL(base).host, 600);
     const url = `${base}/quote?inputMint=${inputMint}&outputMint=${outputMint}&amount=${amountRaw}&slippageBps=${slippageBps}&swapMode=ExactIn`;
     const source: Source = { kind: 'jupiter', label: 'Jupiter · swap quote', url };
     try {
-      const data = await fetchJson<JupQuote & { error?: string }>(url, { headers: headers(), ttlMs: 10_000, retries: 2 });
+      const data = await fetchJson<JupQuote & { error?: string }>(url, { headers: headers(), ttlMs: fresh ? 0 : 10_000, retries: 2 });
       if ((data as any).error) throw new Error((data as any).error);
       return { data, source };
     } catch (e) {

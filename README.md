@@ -158,7 +158,7 @@ pnpm vercel:build                       # writes .vercel/output (static + functi
 vercel deploy --prebuilt --prod         # needs a linked Vercel project
 ```
 
-`vercel.json` makes Vercel's own git builds match that layout: `outputDirectory: dist/web` (so the console is served at `/`, not `/web/`) and rewrites `/api/*` to `api/index.ts`, which wraps the same Hono app. Before this, a git push to `main` produced a deployment where `/` and `/api/*` returned 404.
+`vercel.json` makes Vercel's own git builds match that layout: `outputDirectory: dist/web` (so the console is served at `/`, not `/web/`), a build step that bundles the Hono API into the single ESM function `api/index.js` (Node's ESM loader on Vercel cannot resolve the extensionless relative imports in `src/`), and rewrites `/api/*` to that function. Before this, a git push to `main` produced a deployment where `/` and `/api/*` returned 404.
 
 Keys stay server-side: set `COINGECKO_API_KEY`, `COINGECKO_API_TIER` and `SOLANA_RPC_URL` as Vercel environment variables, then redeploy. Nothing is bundled into the client. On Vercel the scout returns briefs without writing them (read-only filesystem).
 

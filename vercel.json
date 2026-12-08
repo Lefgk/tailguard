@@ -1,11 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "pnpm exec vite build && node scripts/vercel-api-bundle.mjs",
   "outputDirectory": "dist/web",
   "rewrites": [
     { "source": "/api", "destination": "/api/index" },
     { "source": "/api/(.*)", "destination": "/api/index" }
   ],
   "functions": {
-    "api/index.ts": { "includeFiles": "briefs/**", "maxDuration": 300 }
+    "api/index.js": { "includeFiles": "briefs/**", "maxDuration": 300 }
   }
 }

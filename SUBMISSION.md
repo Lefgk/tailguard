@@ -41,7 +41,7 @@ On-chain token price, token info, token pools, new_pools, trending_pools and sea
 - [x] "Data provided by CoinGecko" attribution on every view with CoinGecko data
 - [x] Solana mainnet data (RPC reads + simulation only)
 - [x] README, quickstart, screenshots, MIT license
-- [ ] Make https://github.com/Lefgk/tailguard public (it is private now)
+- [x] Make https://github.com/Lefgk/tailguard public (public since 2 Dec 2026)
 - [ ] Record the 3-min demo video — link: ________
 - [ ] Post on X tagging @coingecko_api and @superteam from `@<your X handle>`
 - [ ] Submit on Superteam Earn before 15 Dec 2026 23:59 UTC

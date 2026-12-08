@@ -11,4 +11,3 @@ playwright-report/
 .cache/
 .vercel/
 .vercel
-api/index.js

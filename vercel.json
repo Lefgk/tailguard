@@ -3,10 +3,13 @@
   "buildCommand": "pnpm exec vite build && node scripts/vercel-api-bundle.mjs",
   "outputDirectory": "dist/web",
   "rewrites": [
-    { "source": "/api", "destination": "/api/index" },
-    { "source": "/api/(.*)", "destination": "/api/index" }
-  ],
-  "functions": {
-    "api/index.js": { "includeFiles": "briefs/**", "maxDuration": 300 }
-  }
+    {
+      "source": "/api",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    }
+  ]
 }

@@ -17,6 +17,15 @@ const policyPath = typeof flags.policy === 'string' ? flags.policy : undefined;
 const policy = resolvePolicy(policyPath);
 const intervalMin = Number(flags.interval ?? policy.scout.intervalMinutes);
 const limit = flags.limit ? Number(flags.limit) : undefined;
+// a NaN/0 interval would make setInterval fire back-to-back and hammer the rate-limited APIs
+if (!(intervalMin >= 1)) {
+  console.error(`--interval must be a number of minutes ≥ 1 (got ${JSON.stringify(flags.interval)})`);
+  process.exit(2);
+}
+if (limit !== undefined && !(Number.isInteger(limit) && limit >= 1)) {
+  console.error(`--limit must be a whole number ≥ 1 (got ${JSON.stringify(flags.limit)})`);
+  process.exit(2);
+}
 const log = (s: string) => console.log(gray(`[${new Date().toISOString().slice(11, 19)}] ${s}`));
 
 async function tick() {

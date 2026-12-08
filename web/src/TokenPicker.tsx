@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { api, PRESETS } from './api';
 import type { TokenCandidate } from './types';
 import { fmtUsd } from './ui';
@@ -12,6 +12,10 @@ export function TokenPicker({ label, value, onChange }: { label: string; value: 
   const [results, setResults] = useState<TokenCandidate[] | null>(null);
   const [busy, setBusy] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const seq = useRef(0);
+  const inputId = useId();
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   useEffect(() => {
     const p = PRESETS.find((x) => x.mint === value);
@@ -20,6 +24,10 @@ export function TokenPicker({ label, value, onChange }: { label: string; value: 
 
   function onType(t: string) {
     setText(t);
+    // cancel any pending/in-flight search so a stale dropdown never reopens after a preset or mint is chosen
+    window.clearTimeout(timer.current);
+    const id = ++seq.current;
+    setBusy(false);
     const p = PRESETS.find((x) => x.symbol.toLowerCase() === t.trim().toLowerCase());
     if (p) {
       onChange(p.mint);
@@ -31,27 +39,29 @@ export function TokenPicker({ label, value, onChange }: { label: string; value: 
       setResults(null);
       return;
     }
-    window.clearTimeout(timer.current);
+    // free text is passed through so a half-typed symbol is never silently replaced by the previous mint
+    onChange(t);
     if (t.trim().length < 2) return setResults(null);
     timer.current = window.setTimeout(async () => {
       setBusy(true);
       try {
-        setResults((await api.search(t.trim())).candidates);
+        const r = (await api.search(t.trim())).candidates;
+        if (id === seq.current) setResults(r);
       } catch {
-        setResults([]);
+        if (id === seq.current) setResults([]);
       } finally {
-        setBusy(false);
+        if (id === seq.current) setBusy(false);
       }
     }, 400);
   }
 
   return (
     <div className="field picker">
-      <label>{label}</label>
-      <input value={text} onChange={(e) => onType(e.target.value)} placeholder="Symbol (SOL, BONK…) or full mint address" spellCheck={false} />
-      <div className="chips">
+      <label htmlFor={inputId}>{label}</label>
+      <input id={inputId} autoComplete="off" value={text} onChange={(e) => onType(e.target.value)} placeholder="Symbol (SOL, BONK…) or full mint address" spellCheck={false} />
+      <div className="chips" role="group" aria-label={`${label}: quick picks`}>
         {PRESETS.map((p) => (
-          <button key={p.symbol} type="button" className={`chip ${value === p.mint ? 'chip-on' : ''}`} onClick={() => onChange(p.mint)}>
+          <button key={p.symbol} type="button" className={`chip ${value === p.mint ? 'chip-on' : ''}`} aria-pressed={value === p.mint} onClick={() => onChange(p.mint)}>
             {p.symbol}
           </button>
         ))}
@@ -67,6 +77,7 @@ export function TokenPicker({ label, value, onChange }: { label: string; value: 
               type="button"
               className="dd-row"
               onClick={() => {
+                seq.current++;
                 onChange(r.mint);
                 setText(r.mint);
                 setResults(null);

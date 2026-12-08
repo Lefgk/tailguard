@@ -88,7 +88,7 @@ server.registerTool(
   {
     title: 'Scan new Solana pools',
     description:
-      'Polls CoinGecko onchain new_pools and trending_pools for Solana (plus megafilter with a paid key), screens each token with all checks and a small probe buy quote, and returns verdicts sorted ALLOW → WARN → BLOCK. Keyless mode is rate-limited (~30 req/min), so keep `limit` small (default 5).',
+      'Polls CoinGecko onchain new_pools and trending_pools for Solana (plus megafilter with a paid key), screens each token with all checks and a small probe buy quote, and returns verdicts sorted ALLOW → WARN → BLOCK. Keyless mode is rate-limited (~10 CoinGecko calls/min, so a run takes a few minutes): keep `limit` small (default 5).',
     inputSchema: { limit: z.number().int().min(1).max(20).optional().describe('Max tokens to screen (default 5)'), policy: policySchema },
     annotations: { readOnlyHint: true, openWorldHint: true },
   },

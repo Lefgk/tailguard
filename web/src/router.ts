@@ -11,7 +11,16 @@ function parse(): Route {
   const [path, qs = ''] = h.split('?');
   const [page, arg] = path.split('/');
   const p = (['preflight', 'token', 'wallet', 'scout'] as const).find((x) => x === page) ?? 'preflight';
-  return { page: p, arg: arg ? decodeURIComponent(arg) : null, params: new URLSearchParams(qs) };
+  return { page: p, arg: arg ? safeDecode(arg) : null, params: new URLSearchParams(qs) };
+}
+
+/** A hand-edited hash like `#/token/%E0` must not crash the whole console. */
+function safeDecode(s: string): string {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
 }
 
 export function useRoute(): Route {

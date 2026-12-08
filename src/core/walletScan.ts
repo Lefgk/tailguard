@@ -5,7 +5,7 @@ import { tokenDueDiligence, type DiligenceReport } from './diligence';
 import { errMsg } from './http';
 import { resolvePolicy, type PolicyInput } from './policy';
 import { isPubkey, sol } from './solana';
-import { SourceError, type DataTier, type Source, type Verdict } from './types';
+import { InputError, SourceError, type DataTier, type Source, type Verdict } from './types';
 
 export interface WalletHoldingResult {
   mint: string;
@@ -39,9 +39,10 @@ const RANK: Record<Verdict, number> = { BLOCK: 3, WARN: 2, ALLOW: 1 };
  * then runs token due diligence on the `maxTokens` most valuable ones. Sorted by risk, then value.
  */
 export async function walletRiskScan(wallet: string, opts: { maxTokens?: number; policy?: PolicyInput | string | null; onProgress?: (msg: string) => void } = {}): Promise<WalletScanReport> {
-  if (!isPubkey(wallet)) throw new Error(`"${wallet}" is not a valid Solana public key`);
+  wallet = typeof wallet === 'string' ? wallet.trim() : '';
+  if (!isPubkey(wallet)) throw new InputError(`"${wallet}" is not a valid Solana public key`);
   const policy = resolvePolicy(opts.policy);
-  const maxTokens = opts.maxTokens ?? 6;
+  const maxTokens = Number.isInteger(opts.maxTokens) && opts.maxTokens! > 0 ? opts.maxTokens! : 6;
   const sources: Source[] = [];
 
   const [accts, bal] = await Promise.all([sol.getTokenAccountsByOwner(wallet), sol.getBalance(wallet).catch(() => null)]);
@@ -116,7 +117,9 @@ export async function walletRiskScan(wallet: string, opts: { maxTokens?: number;
     sources,
     summary: scanned.length
       ? `${scanned.length} of ${mints.length} tokens scanned (${fmtUsd(valueUsdScanned)}): ${nBlock} BLOCK, ${nWarn} WARN, ${scanned.length - nBlock - nWarn} ALLOW.`
-      : `${mints.length} tokens found; none had a CoinGecko price to scan.`,
+      : mints.length
+        ? `${mints.length} tokens found; none had a CoinGecko price to scan.`
+        : 'No SPL or Token-2022 balances in this wallet.',
     tier: dataTier(),
     generatedAt: new Date().toISOString(),
   };

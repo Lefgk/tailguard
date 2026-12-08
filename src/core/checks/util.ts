@@ -1,4 +1,4 @@
-import { SourceError, type CheckResult, type Source, type Status } from '../types';
+import { InputError, SourceError, type CheckResult, type Source, type Status } from '../types';
 import { errMsg } from '../http';
 
 const RANK: Record<Status, number> = { pass: 0, unknown: 1, warn: 2, block: 3 };
@@ -58,11 +58,18 @@ export function toUi(raw: string | number | bigint, decimals: number): number {
 
 /** UI decimal string → raw integer string, exact (no float rounding). */
 export function toRaw(ui: string | number, decimals: number): string {
-  const s = typeof ui === 'number' ? ui.toFixed(Math.min(decimals, 12)) : ui.trim();
-  if (!/^\d*(\.\d*)?$/.test(s) || s === '' || s === '.') throw new Error(`invalid amount: ${ui}`);
+  const s = typeof ui === 'number' ? (Number.isFinite(ui) ? ui.toFixed(Math.min(decimals, 12)) : '') : String(ui ?? '').trim();
+  if (!/^\d*(\.\d*)?$/.test(s) || s === '' || s === '.') throw new InputError(`invalid amount "${ui}": use a positive decimal number, e.g. 1.5`);
   const [w, f = ''] = s.split('.');
   const frac = (f + '0'.repeat(decimals)).slice(0, decimals);
   const raw = BigInt((w || '0') + frac);
-  if (raw <= 0n) throw new Error('amount must be > 0');
+  if (raw <= 0n) throw new InputError(`amount must be > 0 (smallest unit is ${decimals ? `0.${'0'.repeat(decimals - 1)}1` : '1'})`);
   return raw.toString();
+}
+
+/** Integer in [min, max]; falls back to `dflt` when `v` is missing or not a number (e.g. `?max=abc`). */
+export function clampInt(v: unknown, min: number, max: number, dflt: number): number {
+  const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN;
+  if (!Number.isFinite(n)) return dflt;
+  return Math.min(Math.max(Math.trunc(n), min), max);
 }

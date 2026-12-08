@@ -5,7 +5,7 @@ import { cg, includedToken, mintFromId, type CgPool, type CgPoolList } from './c
 import { dataTier, getConfig } from './config';
 import { checkPriceGap } from './checks/priceGap';
 import { checkPriceImpact } from './checks/priceImpact';
-import { fmtHours, fmtUsd, toRaw, unknownResult } from './checks/util';
+import { clampInt, fmtHours, fmtUsd, toRaw, unknownResult } from './checks/util';
 import { fetchTokenData, isFetched, tokenChecks } from './diligence';
 import { errMsg, fetchJson } from './http';
 import { jup } from './jupiter';
@@ -58,7 +58,7 @@ function tokenOfInterest(p: CgPool, trusted: Record<string, string>): string {
 export async function runScout(opts: { policy?: PolicyInput | string | null; maxPools?: number; write?: boolean; dir?: string; log?: (s: string) => void } = {}): Promise<ScoutBrief> {
   const policy = resolvePolicy(opts.policy);
   const log = opts.log ?? (() => {});
-  const maxPools = opts.maxPools ?? policy.scout.maxPools;
+  const maxPools = clampInt(opts.maxPools, 1, 20, policy.scout.maxPools);
   const feedSources: Source[] = [];
   const lists: { origin: ScoutItem['origin']; list: CgPoolList }[] = [];
 
@@ -243,6 +243,23 @@ export function latestBrief(dir = BRIEFS_DIR): ScoutBrief | null {
   } catch {
     return null;
   }
+}
+
+/** Newest committed brief, inlined by scripts/vercel-api-bundle.mjs (the Vercel function has no briefs/ directory). */
+declare const __TAILGUARD_BUNDLED_BRIEF__: string | undefined;
+export function bundledBrief(): ScoutBrief | null {
+  try {
+    return typeof __TAILGUARD_BUNDLED_BRIEF__ === 'string' ? JSON.parse(__TAILGUARD_BUNDLED_BRIEF__) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The most recent of the given briefs (by generatedAt); null if none. */
+export function newestBrief(...briefs: (ScoutBrief | null | undefined)[]): ScoutBrief | null {
+  let best: ScoutBrief | null = null;
+  for (const b of briefs) if (b && (!best || Date.parse(b.generatedAt) > Date.parse(best.generatedAt))) best = b;
+  return best;
 }
 
 /** Optional Telegram post. Off unless TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are both set. */

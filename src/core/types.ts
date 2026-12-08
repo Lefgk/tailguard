@@ -49,6 +49,14 @@ export class SourceError extends Error {
   }
 }
 
+/** Bad caller input (invalid mint, amount, slippage…). The HTTP API maps it to 400; anything else is an upstream failure (502). */
+export class InputError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'InputError';
+  }
+}
+
 export interface Fetched<T> {
   data: T;
   source: Source;

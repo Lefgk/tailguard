@@ -66,7 +66,6 @@ export interface FetchJsonOptions {
   ttlMs?: number;
   retries?: number;
   timeoutMs?: number;
-  /** Treat these statuses as final (no retry), e.g. 404. */
 }
 
 export async function fetchJson<T = any>(url: string, opts: FetchJsonOptions = {}): Promise<T> {
@@ -105,7 +104,7 @@ async function doFetch<T>(url: string, method: string, opts: FetchJsonOptions, b
         headers: {
           accept: 'application/json',
           ...(bodyStr ? { 'content-type': 'application/json' } : {}),
-          'user-agent': 'tailguard/0.1 (+https://github.com/)',
+          'user-agent': 'tailguard/0.1 (+https://github.com/Lefgk/tailguard)',
           ...opts.headers,
         },
         body: bodyStr,

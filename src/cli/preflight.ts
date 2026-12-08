@@ -20,7 +20,7 @@ try {
     outputMint: output,
     amount,
     wallet: wallet ?? null,
-    slippageBps: flags.slippage ? Number(flags.slippage) : undefined,
+    slippageBps: typeof flags.slippage === 'string' ? flags.slippage : undefined,
     policy: typeof flags.policy === 'string' ? flags.policy : undefined,
   });
   if (flags.json) {

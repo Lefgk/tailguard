@@ -11,7 +11,7 @@ import { buildMemo, oneLine } from './memo';
 import { resolvePolicy, type Policy, type PolicyInput } from './policy';
 import { ata, isPubkey, rpc, sol, TOKEN_2022_PROGRAM, TOKEN_PROGRAM, WSOL } from './solana';
 import { resolveMint } from './tokens';
-import { SourceError, type CheckResult, type DataTier, type Source, type Verdict } from './types';
+import { InputError, SourceError, type CheckResult, type DataTier, type Source, type Verdict } from './types';
 import { computeVerdict } from './verdict';
 
 export interface PreflightRequest {
@@ -20,7 +20,8 @@ export interface PreflightRequest {
   /** Amount of the input token in UI units (e.g. "1.5" SOL). */
   amount: string | number;
   wallet?: string | null;
-  slippageBps?: number;
+  /** Integer basis points 1–5000 (numeric strings accepted). Default 50. */
+  slippageBps?: number | string;
   policy?: PolicyInput | string | null;
 }
 
@@ -43,22 +44,39 @@ export interface PreflightReport {
   generatedAt: string;
 }
 
+export const SLIPPAGE_BPS = { default: 50, min: 1, max: 5000 };
+
+/** Slippage in basis points: integer 1–5000 (0.01%–50%), default 50. Accepts numeric strings (form/CLI input). */
+export function parseSlippageBps(v: unknown): number {
+  if (v === undefined || v === null || v === '') return SLIPPAGE_BPS.default;
+  const n = typeof v === 'string' ? Number(v.trim()) : typeof v === 'number' ? v : NaN;
+  if (!Number.isInteger(n) || n < SLIPPAGE_BPS.min || n > SLIPPAGE_BPS.max)
+    throw new InputError(`slippageBps must be a whole number from ${SLIPPAGE_BPS.min} to ${SLIPPAGE_BPS.max} (got ${JSON.stringify(v)}); 50 = 0.5%`);
+  return n;
+}
+
 export async function preflightSwap(req: PreflightRequest): Promise<PreflightReport> {
   const policy = resolvePolicy(req.policy);
   const inputMint = resolveMint(req.inputMint);
   const outputMint = resolveMint(req.outputMint);
-  if (inputMint === outputMint) throw new Error('input and output mint are the same');
-  const wallet = req.wallet?.trim() || null;
-  if (wallet && !isPubkey(wallet)) throw new Error(`wallet "${wallet}" is not a valid Solana public key`);
-  const slippageBps = req.slippageBps ?? 50;
+  if (inputMint === outputMint) throw new InputError('input and output mint are the same');
+  const wallet = typeof req.wallet === 'string' ? req.wallet.trim() || null : null;
+  if (wallet && !isPubkey(wallet)) throw new InputError(`wallet "${wallet}" is not a valid Solana public key`);
+  const slippageBps = parseSlippageBps(req.slippageBps);
+  if (req.amount == null || String(req.amount).trim() === '') throw new InputError('amount is required (UI units of the input token, e.g. 1.5)');
   const amountStr = String(req.amount).trim();
+  // validate the format before spending any API calls (exact decimals are applied once the mint is read)
+  if (!/^\d*\.?\d*$/.test(amountStr) || !(Number(amountStr) > 0)) throw new InputError(`invalid amount "${amountStr}": use a positive decimal number, e.g. 1.5`);
 
   const [tdIn, tdOut, prices] = await Promise.all([
     fetchTokenData(inputMint, { trusted: !!policy.trustedMints[inputMint] }),
     fetchTokenData(outputMint, { trusted: !!policy.trustedMints[outputMint] }),
     cg.tokenPrices([inputMint, outputMint]).catch((error) => ({ error })),
   ]);
-  if (tdIn.decimals == null) throw new Error(`could not read decimals for input mint ${inputMint} (RPC and CoinGecko unavailable or not a mint)`);
+  if (tdIn.decimals == null) {
+    if (isFetched(tdIn.mintAcc) && tdIn.mintAcc.data == null) throw new InputError(`${inputMint} is not an SPL token mint (Solana RPC returned no mint account)`);
+    throw new Error(`could not read decimals for input mint ${inputMint}: Solana RPC and CoinGecko are unavailable right now`);
+  }
   const priceIn = 'error' in prices ? null : prices.data[inputMint];
   const priceOut = 'error' in prices ? null : prices.data[outputMint];
   const priceSources: Source[] = 'error' in prices ? (prices.error instanceof SourceError ? [prices.error.source] : []) : [prices.source];

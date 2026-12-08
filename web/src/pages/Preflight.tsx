@@ -3,12 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 import { api, PRESETS } from '../api';
 import { go, type Route } from '../router';
 import { TokenPicker } from '../TokenPicker';
-import type { CheckResult, PreflightReport } from '../types';
-import { Attribution, CheckGroups, ErrorBox, fmtNum, fmtUsd, Memo, Reasons, Spinner, VerdictHero } from '../ui';
+import type { CheckResult, DataTier, PreflightReport } from '../types';
+import { Attribution, CheckGroups, ErrorBox, fmtNum, fmtUsd, Memo, PageHead, Progress, Reasons, SourceLegend, VerdictHero, type ProgressStep } from '../ui';
 
 const TRADE_IDS = ['price_gap', 'price_impact', 'simulation'];
 
-export function PreflightPage({ route }: { route: Route }) {
+export function PreflightPage({ route, tier }: { route: Route; tier: DataTier | null }) {
   const { publicKey } = useWallet();
   const p = route.params;
   const [inMint, setIn] = useState(p.get('in') ?? PRESETS[0].mint);
@@ -20,6 +20,12 @@ export function PreflightPage({ route }: { route: Route }) {
   const [err, setErr] = useState<string | null>(null);
   const [report, setReport] = useState<PreflightReport | null>(null);
   const autoRan = useRef(false);
+  const out = useRef<HTMLDivElement>(null);
+
+  // bring the progress card, then the verdict, into view (the form is tall on a phone)
+  useEffect(() => {
+    if (busy || report || err) out.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [busy, report, err]);
 
   useEffect(() => {
     if (publicKey && !wallet) setWallet(publicKey.toBase58());
@@ -32,7 +38,7 @@ export function PreflightPage({ route }: { route: Route }) {
     setReport(null);
     const resolve = (s: string) => PRESETS.find((x) => x.symbol === s.toUpperCase())?.mint ?? s;
     try {
-      const r = await api.preflight({ inputMint: resolve(inMint), outputMint: resolve(outMint), amount, wallet: wallet.trim() || undefined, slippageBps: Number(slippage) || 50 });
+      const r = await api.preflight({ inputMint: resolve(inMint), outputMint: resolve(outMint), amount, wallet: wallet.trim() || undefined, slippageBps: slippage.trim() || undefined });
       setReport(r);
     } catch (e) {
       setErr((e as Error).message);
@@ -56,82 +62,93 @@ export function PreflightPage({ route }: { route: Route }) {
       ]
     : [];
 
+  const steps: ProgressStep[] = [
+    { kind: 'jupiter', text: 'live swap quote for this exact amount' },
+    { kind: 'coingecko', text: 'token prices, pools and liquidity, token info (holders, trust score)' },
+    { kind: 'solana-rpc', text: 'mint account: mint and freeze authority, Token-2022 extensions' },
+    ...(wallet.trim() ? [{ kind: 'solana-rpc' as const, text: 'simulateTransaction for your wallet (never signed or sent)' }] : []),
+  ];
+
   return (
     <div className="page">
-      <div className="page-head">
-        <h1>Swap preflight</h1>
-        <p className="lead">Check a Solana swap before you (or your agent) sign it. TailGuard compares the live Jupiter quote with CoinGecko market data, reads the token mint on-chain, and can simulate the exact transaction for your wallet — without ever signing or sending it.</p>
-      </div>
+      <PageHead title="Swap preflight">
+        Check a Solana swap before you (or your agent) sign it. TailGuard compares the live Jupiter quote with CoinGecko market data, reads the token mint on-chain, and can simulate the exact transaction for your wallet — without ever signing or sending it.
+      </PageHead>
       <form className="card form" onSubmit={run}>
-        <div className="form-row">
+        <div className="form-row form-pair">
           <TokenPicker label="You pay" value={inMint} onChange={setIn} />
           <button
             type="button"
             className="swap-btn"
             title="Swap direction"
+            aria-label="Swap the pay and receive tokens"
             onClick={() => {
               setIn(outMint);
               setOut(inMint);
             }}
           >
-            ⇄
+            <span aria-hidden="true">⇄</span>
           </button>
           <TokenPicker label="You receive" value={outMint} onChange={setOut} />
         </div>
         <div className="form-row form-row-3">
           <div className="field">
-            <label>Amount (of the token you pay)</label>
-            <input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" />
+            <label htmlFor="pf-amount">Amount you pay</label>
+            <input id="pf-amount" value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" />
           </div>
           <div className="field grow">
-            <label>Wallet public key (optional — enables simulation)</label>
-            <input value={wallet} onChange={(e) => setWallet(e.target.value)} placeholder="Connect a wallet or paste any public address" spellCheck={false} />
+            <label htmlFor="pf-wallet">Wallet public key (optional, enables simulation)</label>
+            <input id="pf-wallet" value={wallet} onChange={(e) => setWallet(e.target.value)} placeholder="Connect a wallet or paste any public address" spellCheck={false} />
           </div>
           <div className="field">
-            <label>Slippage (bps)</label>
-            <input value={slippage} onChange={(e) => setSlippage(e.target.value)} inputMode="numeric" />
+            <label htmlFor="pf-slip">Slippage (bps)</label>
+            <input id="pf-slip" value={slippage} onChange={(e) => setSlippage(e.target.value)} inputMode="numeric" />
           </div>
         </div>
         <div className="form-actions">
-          <button className="btn btn-primary" disabled={busy}>
+          <button className="btn btn-primary btn-lg" disabled={busy}>
             {busy ? 'Checking…' : 'Run preflight'}
           </button>
           <span className="muted">Read-only. TailGuard never asks for a signature.</span>
         </div>
       </form>
 
-      {busy && <Spinner label="Fetching Jupiter quote, CoinGecko prices, pools & token info, on-chain mint data…" />}
-      {err && <ErrorBox error={err} />}
-      {report && (
-        <>
-          <VerdictHero
-            verdict={report.verdict}
-            json={report}
-            summary={report.summary}
-            title={
-              <>
-                {fmtNum(report.trade.inUi)} {report.tokens.in.symbol} <span className="muted">({fmtUsd(report.trade.tradeUsd)})</span> → {fmtNum(report.trade.outUi)} {report.tokens.out.symbol}
-              </>
-            }
-          >
-            {report.quote && (
-              <a className="btn btn-ghost" href={report.quote.url} target="_blank" rel="noreferrer">
-                Jupiter quote ↗
-              </a>
-            )}
-          </VerdictHero>
-          <Reasons reasons={report.reasons} />
-          {report.simulation && <SimulationPanel c={report.simulation} />}
-          <CheckGroups groups={groups} />
-          <div className="row-links">
-            <button className="btn btn-ghost btn-sm" onClick={() => go(`/token/${report.tokens.out.mint}`)}>
-              Full due diligence on {report.tokens.out.symbol} →
-            </button>
-          </div>
-          <Memo text={report.memo} />
-          <Attribution tier={report.tier} />
-        </>
-      )}
+      <div ref={out} className="result">
+        {busy && <Progress title="Running preflight…" steps={steps} tier={tier} typical="Well-known tokens take a few seconds; a fresh-pool token can take up to a minute." />}
+        {err && <ErrorBox error={err} onRetry={() => run()} />}
+        {report && (
+          <>
+            <VerdictHero
+              verdict={report.verdict}
+              json={report}
+              summary={report.summary}
+              checks={report.checks}
+              title={
+                <>
+                  {fmtNum(report.trade.inUi)} {report.tokens.in.symbol} <span className="muted">({fmtUsd(report.trade.tradeUsd)})</span> → {fmtNum(report.trade.outUi)} {report.tokens.out.symbol}
+                </>
+              }
+            >
+              {report.quote && (
+                <a className="btn btn-ghost" href={report.quote.url} target="_blank" rel="noreferrer">
+                  Jupiter quote ↗
+                </a>
+              )}
+            </VerdictHero>
+            <Reasons reasons={report.reasons} />
+            <SourceLegend />
+            {report.simulation && <SimulationPanel c={report.simulation} />}
+            <CheckGroups groups={groups} />
+            <div className="row-links">
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => go(`/token/${report.tokens.out.mint}`)}>
+                Full due diligence on {report.tokens.out.symbol} →
+              </button>
+            </div>
+            <Memo text={report.memo} />
+            <Attribution tier={report.tier} />
+          </>
+        )}
+      </div>
     </div>
   );
 }
